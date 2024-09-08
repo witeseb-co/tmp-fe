@@ -1,0 +1,152 @@
+import {
+  Container,
+  Box,
+  SimpleGrid,
+  useBreakpointValue,
+  Button,
+  Icon,
+} from "@chakra-ui/react";
+import { Card, HeadingUnderline } from "@/components";
+import { pressReleases } from "@/features/news/press-release/constants";
+import { events } from "@/features/news/event/constants";
+import { Slider } from "@/components";
+import Link from "next/link";
+import { FaArrowRight } from "react-icons/fa6";
+
+export const PressReleaseNews = () => {
+  const settings = {
+    dots: true,
+    infinite: (pressReleases?.length || 0) > 4,
+    speed: 500,
+    slidesToShow: useBreakpointValue({ base: 1, md: 2, lg: 4 }, { ssr: true }),
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 8000,
+  };
+
+  return (
+    <Box backgroundColor="brand.background">
+      <Container
+        maxWidth="container.xl"
+        paddingY={{ base: 10, lg: 20 }}
+        paddingX={{ base: 4, md: 6 }}
+      >
+        <SimpleGrid columns={3}>
+          <HeadingUnderline
+            as="h2"
+            textAlign="center"
+            fontWeight="normal"
+            marginX="auto"
+            gridColumn={2}
+          >
+            ข่าวประชาสัมพันธ์
+          </HeadingUnderline>
+          <Button
+            as={Link}
+            href="/news/press-release"
+            variant="link"
+            fontWeight="normal"
+            alignItems="flex-end"
+            alignSelf="flex-end"
+            marginLeft="auto"
+            color="brand.secondary"
+            textDecoration="underline"
+            rightIcon={
+              <Icon alignItems="flex-end" as={FaArrowRight} boxSize={4} />
+            }
+          >
+            ดูเพิ่มเติม
+          </Button>
+        </SimpleGrid>
+
+        <Slider settings={settings} slideGap={"8px"} marginTop={8}>
+          {pressReleases?.map((pressReleases) => {
+            return (
+              <Link
+                href={`/news/press-release/${pressReleases?.slug}`}
+                key={pressReleases.description}
+              >
+                <Card
+                  py={6}
+                  {...pressReleases}
+                  _hover={{ boxShadow: "lg" }}
+                  transition="all 300ms ease"
+                  alt={`news ${pressReleases.description}`}
+                />
+              </Link>
+            );
+          })}
+        </Slider>
+      </Container>
+    </Box>
+  );
+};
+
+export const EventNews = () => {
+  const settings = {
+    dots: true,
+    infinite: (pressReleases?.length || 0) > 4,
+    speed: 500,
+    slidesToShow: useBreakpointValue({ base: 1, md: 2, lg: 4 }, { ssr: true }),
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 8000,
+  };
+
+  return (
+    <Box backgroundColor="brand.background">
+      <Container
+        maxWidth="container.xl"
+        paddingY={{ base: 10, lg: 20 }}
+        paddingX={{ base: 4, md: 6 }}
+      >
+        <SimpleGrid columns={3}>
+          <HeadingUnderline
+            as="h2"
+            textAlign="center"
+            fontWeight="normal"
+            marginX="auto"
+            gridColumn={2}
+          >
+            ข่าวกิจกรรมโรงเรียน{" "}
+          </HeadingUnderline>
+          <Button
+            as={Link}
+            href="/news/event"
+            variant="link"
+            fontWeight="normal"
+            alignItems="flex-end"
+            alignSelf="flex-end"
+            marginLeft="auto"
+            color="brand.secondary"
+            textDecoration="underline"
+            rightIcon={
+              <Icon alignItems="flex-end" as={FaArrowRight} boxSize={4} />
+            }
+          >
+            ดูเพิ่มเติม
+          </Button>
+        </SimpleGrid>
+
+        <Slider settings={settings} slideGap={"8px"} marginTop={8}>
+          {events?.map((pressReleases) => {
+            return (
+              <Link
+                href={`/news/press-release/${pressReleases?.slug}`}
+                key={pressReleases.description}
+              >
+                <Card
+                  py={6}
+                  {...pressReleases}
+                  _hover={{ boxShadow: "lg" }}
+                  transition="all 300ms ease"
+                  alt={`news ${pressReleases.description}`}
+                />
+              </Link>
+            );
+          })}
+        </Slider>
+      </Container>
+    </Box>
+  );
+};

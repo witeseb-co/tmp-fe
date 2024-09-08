@@ -2,7 +2,6 @@ import { extendTheme, Theme, ThemeOverride } from "@chakra-ui/react";
 
 import { fonts } from "./fonts";
 
-console.log("inn", fonts.kanit);
 const theme: ThemeOverride = {
   styles: {
     global: {
@@ -18,8 +17,8 @@ const theme: ThemeOverride = {
   },
   colors: {
     brand: {
-      primary: "#083151",
-      secondary: "#13486e",
+      primary: "#035eff",
+      secondary: "#eabf11",
       background: "#F4F4F9",
     },
   },

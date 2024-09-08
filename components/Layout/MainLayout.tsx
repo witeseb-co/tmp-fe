@@ -1,12 +1,12 @@
-import { Box, Flex, Container } from "@chakra-ui/react";
+import { Box, Container, Link } from "@chakra-ui/react";
 import type { PropsWithChildren } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { MENU_SLUG } from "./constants";
 import Navbar from "./Navbar";
 import NavbarMobile from "./NavbarMobile";
 import Footer from "./Footer";
 import { useIsLessThanTablet } from "@/libs/hooks";
+import Logo from "@/public/images/logo.png";
 
 type Props = {
   activeTab: keyof typeof MENU_SLUG;
@@ -30,17 +30,15 @@ const MainLayout = ({ activeTab, children }: PropsWithChildren<Props>) => {
           maxWidth="container.xl"
           as="header"
           paddingX={4}
-          paddingY={2}
           justifyContent="space-between"
         >
-          <Link href="/">
+          <Link href="/" paddingY={2}>
             <Image
-              src="http://www.tmv.ac.th/images/Web_System/logo/tmv.png"
+              src={Logo}
               alt="logo"
-              width={isLessThanTablet ? 40 : 60}
-              height={isLessThanTablet ? 40 : 60}
+              height={isLessThanTablet ? 40 : 56}
               priority
-              quality={100}
+              quality={99}
             />
           </Link>
           {isLessThanTablet ? (
@@ -50,9 +48,7 @@ const MainLayout = ({ activeTab, children }: PropsWithChildren<Props>) => {
           )}
         </Container>
       </Box>
-      <Box as="main" marginTop={isLessThanTablet ? "56px" : "76px"}>
-        {children}
-      </Box>
+      <Box as="main">{children}</Box>
       <Footer />
     </>
   );

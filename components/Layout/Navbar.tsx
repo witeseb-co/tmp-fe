@@ -1,18 +1,9 @@
-import {
-  Flex,
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
-  MenuItemOption,
-  MenuGroup,
-  MenuOptionGroup,
-  MenuDivider,
-} from "@chakra-ui/react";
+import { Flex, Menu, MenuButton, MenuList, MenuItem } from "@chakra-ui/react";
 import { navbarLinks } from "./constants";
 import { MENU_SLUG } from "./constants";
 import { useIsLessThanTablet } from "@/libs/hooks";
 import { MouseHoverHandler } from "@/components";
+import { fonts } from "@/app/fonts";
 
 type Props = {
   activeTab: keyof typeof MENU_SLUG;
@@ -39,6 +30,7 @@ const Navbar = ({ activeTab, callback }: Props) => {
         })}
       >
         {navbarLinks?.map((link) => {
+          const isActive = activeTab === link.slug;
           return (
             <Flex
               key={link.label}
@@ -46,6 +38,7 @@ const Navbar = ({ activeTab, callback }: Props) => {
               alignItems="center"
               position="relative"
               paddingX="1"
+              className={fonts?.kanit?.className}
               {...(isLessThanTablet && {
                 margin: "auto",
                 paddingY: 2,
@@ -55,13 +48,15 @@ const Navbar = ({ activeTab, callback }: Props) => {
                 transition: "all 250ms ease-in-out",
                 transformOrigin: "center",
                 position: "absolute",
-                width: activeTab === link.slug ? "100%" : "0",
-                height: "5px",
+                width: isActive ? "100%" : "0",
+                height: "full",
                 bottom: 0,
+                left: 0,
+                zIndex: -1,
                 backgroundColor: "brand.primary",
                 ...(isLessThanTablet && {
                   height: "2px",
-                  width: activeTab === link.slug ? "95%" : "0",
+                  width: isActive ? "95%" : "0",
                 }),
               }}
             >
@@ -69,7 +64,13 @@ const Navbar = ({ activeTab, callback }: Props) => {
                 render={({ isHover: isHoverMenu }) => {
                   return (
                     <Menu isOpen={isHoverMenu}>
-                      <MenuButton>{link.label}</MenuButton>
+                      <MenuButton
+                        {...(isActive && {
+                          color: "white",
+                        })}
+                      >
+                        {link.label}
+                      </MenuButton>
                       {link?.subMenus?.length && (
                         <MenuList>
                           {link?.subMenus?.map((subMenu) => {

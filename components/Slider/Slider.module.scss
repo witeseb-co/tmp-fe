@@ -1,0 +1,129 @@
+$slider-arrow-radius: 5px;
+
+@mixin transitionAllMixin($duration, $function: ease-in-out) {
+  transition: all $duration $function;
+}
+
+%arrow-button {
+  position: absolute;
+  cursor: pointer;
+  z-index: 2;
+}
+
+%arrow-circle {
+  @extend %arrow-button;
+  height: 45px;
+  width: 45px;
+}
+%arrow-outline {
+  @extend %arrow-button;
+
+  transform: translateY(-50%);
+  background-color: rgba(43, 43, 43, 0.25);
+  color: white;
+  border: solid 1px white;
+  top: 50%;
+
+  &:global(.--large) {
+    height: 90px;
+    width: 40px;
+    font-size: 20px;
+  }
+  &:global(.--medium) {
+    height: 70px;
+    width: 32px;
+    font-size: 18px;
+  }
+  &:global(.--small) {
+    height: 50px;
+    width: 24px;
+    font-size: 16px;
+  }
+}
+
+.slider-container {
+  :global(.slick-slide) {
+    padding: var(--slide-gap) var(--slide-gap) 14px var(--slide-gap);
+    box-sizing: border-box;
+  }
+
+  :global(.prev-button) {
+    &:global(.circle) {
+      @extend %arrow-circle;
+
+      top: 50%;
+      transform: translate(-50%, -50%);
+      left: var(--slide-gap);
+    }
+
+    &:global(.outline) {
+      @extend %arrow-outline;
+      left: 0;
+      border-top-right-radius: $slider-arrow-radius;
+      border-bottom-right-radius: $slider-arrow-radius;
+      border-top-left-radius: unset;
+      border-bottom-left-radius: unset;
+    }
+  }
+  :global(.next-button) {
+    &:global(.circle) {
+      @extend %arrow-circle;
+
+      top: 50%;
+      transform: translate(50%, -50%);
+      right: var(--slide-gap);
+    }
+
+    &:global(.outline) {
+      @extend %arrow-outline;
+      right: 0;
+      border-top-right-radius: unset;
+      border-bottom-right-radius: unset;
+      border-top-left-radius: $slider-arrow-radius;
+      border-bottom-left-radius: $slider-arrow-radius;
+    }
+  }
+
+  :global(.slick-dots) {
+    &:global(.outer) {
+      bottom: -14px;
+    }
+    &:global(.inner) {
+      bottom: 24px;
+    }
+
+    li {
+      margin: 0;
+      position: relative;
+      margin: 0 1px;
+
+      :global(.slick-paging) {
+        content: "' '";
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background-color: var(--chakra-colors-gray-300);
+        border-radius: 3px;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        @include transitionAllMixin(250ms);
+      }
+
+      &:global(.slick-active) {
+        width: 34px;
+
+        :global(.slick-paging) {
+          width: 24px;
+          background-color: var(--chakra-colors-brand-primary);
+        }
+      }
+    }
+  }
+
+  :global(.slick-track) {
+    margin: unset;
+  }
+}

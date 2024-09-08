@@ -7,10 +7,11 @@ import {
   Box,
   Icon,
   Link as ChakraLink,
+  HStack,
 } from "@chakra-ui/react";
 import { navbarLinks } from "./constants";
 import Link from "next/link";
-import { FaFacebook, FaInstagram } from "react-icons/fa6";
+import { FaFacebook, FaPhone } from "react-icons/fa6";
 
 const Footer = () => {
   return (
@@ -31,11 +32,8 @@ const Footer = () => {
             whiteSpace="pre-line"
             textAlign={{ base: "center", md: "left" }}
           >
-            {`บริษัท ยูไลฟ์ คอร์ปอเรชั่น จำกัด
-						184/118 ฟอรั่ม ทาวเวอร์ 
-						ถนนรัชดาภิเษก แขวงห้วยขวาง 
-						เขตห้วยขวาง กรุงเทพมหานคร
-						10310`}
+            {`โรงเรียนท่ามะกาปุญสิริวิทยา
+						65 หมู่ 5 ตำบลเขาสามสิบหาบ อำเภอท่ามะกา จังหวัดกาญจนบุรี 71120`}
           </Text>
         </VStack>
         <VStack alignItems={{ base: "center", md: "flex-start" }}>
@@ -56,30 +54,46 @@ const Footer = () => {
         <VStack
           gap={{ base: 4, lg: 8 }}
           alignItems={{ base: "center", md: "flex-start" }}
+          justifyContent="space-between"
         >
           <VStack alignItems={{ base: "center", md: "flex-start" }}>
-            <Text textAlign={{ base: "center", md: "left" }}>EMAIL</Text>
+            <Text textAlign={{ base: "center", md: "left" }}>EMAIL:</Text>
             <Text
               as="a"
               fontStyle="normal"
-              href="mailto: ulife.corporation.centre@gmail.com"
+              href="mailto: Kru.thamakapunsiriwittaya@gmail.com"
               textAlign={{ base: "center", md: "left" }}
             >
-              ulife.corporation.centre@gmail.com
+              Kru.thamakapunsiriwittaya@gmail.com
             </Text>
           </VStack>
-          <VStack alignItems={{ base: "center", md: "flex-start" }}>
-            <Text textAlign={{ base: "center", md: "left" }}>
-              เบอร์โทรศัพท์
-            </Text>
-            <Text
-              as="a"
-              fontStyle="normal"
-              href="tel:023556295"
-              textAlign={{ base: "center", md: "left" }}
-            >
-              02-3556295
-            </Text>
+          <VStack>
+            <HStack alignItems={{ base: "center", md: "flex-start" }}>
+              <Text textAlign={{ base: "center", md: "left" }}>
+                เบอร์โทรศัพท์:
+              </Text>
+              <Text
+                as="a"
+                fontStyle="normal"
+                href="tel:034510671"
+                textAlign={{ base: "center", md: "left" }}
+              >
+                034-510671
+              </Text>
+            </HStack>
+            <HStack alignItems={{ base: "center", md: "flex-start" }}>
+              <Text textAlign={{ base: "center", md: "left" }}>
+                เบอร์โทรสาร:
+              </Text>
+              <Text
+                as="a"
+                fontStyle="normal"
+                href="tel:034510672"
+                textAlign={{ base: "center", md: "left" }}
+              >
+                034-510672
+              </Text>
+            </HStack>
           </VStack>
         </VStack>
         <VStack
@@ -92,11 +106,11 @@ const Footer = () => {
             lg: "center",
           }}
         >
-          <ChakraLink href="https://www.facebook.com" isExternal>
+          <ChakraLink href="https://web.facebook.com/tmpschool" isExternal>
             <Icon as={FaFacebook} boxSize={8} />
           </ChakraLink>
-          <ChakraLink href="https://www.instagram.com/" isExternal>
-            <Icon as={FaInstagram} boxSize={8} />
+          <ChakraLink href="tel:034510671">
+            <Icon as={FaPhone} boxSize={8} />
           </ChakraLink>
         </VStack>
       </Container>
@@ -107,7 +121,7 @@ const Footer = () => {
         paddingY="4"
       >
         <Text color="white">
-          Copyright © 2023 ulife.com All Rights Reserved.
+          ลิขสิทธิ์ © 2567 โรงเรียนท่ามะกาปุญสิริวิทยา สงวนลิขสิทธิ์
         </Text>
       </Flex>
     </Box>
