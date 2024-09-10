@@ -49,7 +49,7 @@ export const PressReleaseNews = () => {
             alignItems="flex-end"
             alignSelf="flex-end"
             marginLeft="auto"
-            color="brand.secondary"
+            color="brand.primary"
             textDecoration="underline"
             rightIcon={
               <Icon alignItems="flex-end" as={FaArrowRight} boxSize={4} />
@@ -118,7 +118,7 @@ export const EventNews = () => {
             alignItems="flex-end"
             alignSelf="flex-end"
             marginLeft="auto"
-            color="brand.secondary"
+            color="brand.primary"
             textDecoration="underline"
             rightIcon={
               <Icon alignItems="flex-end" as={FaArrowRight} boxSize={4} />

@@ -66,7 +66,6 @@ export const SubjectGroup = () => {
           textAlign="center"
           fontWeight="normal"
           marginX="auto"
-          color="white"
         >
           กลุ่มสาระการเรียนรู้
         </HeadingUnderline>

@@ -155,7 +155,7 @@ export const navbarLinks: Array<LinkItemProps> = [
         slug: SUB_MENU_SLUG["personnel-info_officer"],
       },
       {
-        label: "นักการภารโรง ลูกจ้างประจำ",
+        label: "นักการภารโรง/ลูกจ้างประจำ",
         link: "/personnel-info/employee",
         slug: SUB_MENU_SLUG["personnel-info_employee"],
       },
