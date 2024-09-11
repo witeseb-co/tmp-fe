@@ -7,12 +7,11 @@ import NavbarMobile from "./NavbarMobile";
 import Footer from "./Footer";
 import { useIsLessThanTablet } from "@/libs/hooks";
 import Logo from "@/public/images/logo.png";
+import NextLink from "next/link";
 
-type Props = {
-  activeTab: keyof typeof MENU_SLUG;
-};
+type Props = {};
 
-const MainLayout = ({ activeTab, children }: PropsWithChildren<Props>) => {
+const MainLayout = ({ children }: PropsWithChildren<Props>) => {
   const isLessThanTablet = useIsLessThanTablet();
   return (
     <>
@@ -32,7 +31,7 @@ const MainLayout = ({ activeTab, children }: PropsWithChildren<Props>) => {
           paddingX={4}
           justifyContent="space-between"
         >
-          <Link href="/" paddingY={2}>
+          <Link href="/" paddingY={2} as={NextLink}>
             <Image
               src={Logo}
               alt="logo"
@@ -41,11 +40,8 @@ const MainLayout = ({ activeTab, children }: PropsWithChildren<Props>) => {
               quality={99}
             />
           </Link>
-          {isLessThanTablet ? (
-            <NavbarMobile activeTab={activeTab} />
-          ) : (
-            <Navbar activeTab={activeTab} />
-          )}
+          {/* {isLessThanTablet ? <NavbarMobile /> : <Navbar />} */}
+          <Navbar />
         </Container>
       </Box>
       <Box as="main">{children}</Box>

@@ -5,22 +5,26 @@ import {
   MenuList,
   MenuItem,
   Icon,
+  Link,
+  Text,
 } from "@chakra-ui/react";
 import { navbarLinks } from "./constants";
 import { MENU_SLUG } from "./constants";
 import { useIsLessThanTablet } from "@/libs/hooks";
-import { MouseHoverHandler } from "@/components";
+import { MouseHoverHandler, WrapperCondition } from "@/components";
 import { fonts } from "@/app/fonts";
 import { FaChevronDown, FaChevronRight } from "react-icons/fa6";
+import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 
 type Props = {
-  activeTab: keyof typeof MENU_SLUG;
   callback?: () => void;
 };
 
-const Navbar = ({ activeTab, callback }: Props) => {
+const Navbar = ({ callback }: Props) => {
   const isLessThanTablet = useIsLessThanTablet();
-
+  const pathname = usePathname();
+  console.log(pathname);
   return (
     <Flex
       as="nav"
@@ -37,8 +41,13 @@ const Navbar = ({ activeTab, callback }: Props) => {
         //   margin: "auto",
         // })}
       >
-        {navbarLinks?.map((link) => {
-          const isActive = activeTab === link.slug;
+        {navbarLinks?.map((navbar) => {
+          const isActive =
+            pathname !== "/"
+              ? pathname?.includes(navbar?.slug as string) &&
+                navbar.slug !== "home"
+              : navbar.slug === "home";
+          // const isActive = true;
           // const afterAttr = {
           //   content: '" "',
           //   transition: "all 250ms ease-in-out",
@@ -58,7 +67,7 @@ const Navbar = ({ activeTab, callback }: Props) => {
 
           return (
             <Flex
-              key={link.label}
+              key={navbar.label}
               as="li"
               alignItems="center"
               position="relative"
@@ -81,26 +90,30 @@ const Navbar = ({ activeTab, callback }: Props) => {
                 render={({ isHover: isHoverMenu }) => {
                   return (
                     <Menu isOpen={isHoverMenu} gutter={1}>
-                      <MenuButton
-                        paddingX="4"
-                        transition="all 250ms ease-in-out"
-                        color="gray.600"
-                        {...((isActive || isHoverMenu) && {
-                          color: "white",
-                          backgroundColor: "brand.primary",
-                        })}
-                      >
-                        <Flex flexDirection="row" gap={3} alignItems="center">
-                          {link.label}
+                      <Link href={navbar?.link} as={NextLink}>
+                        <MenuButton
+                          paddingX="4"
+                          transition="all 250ms ease-in-out"
+                          color="gray.600"
+                          height="full"
+                          {...((isActive || isHoverMenu) && {
+                            color: "white",
+                            backgroundColor: "brand.primary",
+                          })}
+                        >
+                          <Flex flexDirection="row" gap={3} alignItems="center">
+                            {navbar.label}
 
-                          {link?.subMenus?.length && (
-                            <Icon as={FaChevronDown} boxSize={3} />
-                          )}
-                        </Flex>
-                      </MenuButton>
-                      {link?.subMenus?.length && (
+                            {navbar?.subMenus?.length && (
+                              <Icon as={FaChevronDown} boxSize={3} />
+                            )}
+                          </Flex>
+                        </MenuButton>
+                      </Link>
+
+                      {navbar?.subMenus?.length && (
                         <MenuList padding={0} borderRadius={0} color="gray.600">
-                          {link?.subMenus?.map((subMenu) => {
+                          {navbar?.subMenus?.map((subMenu) => {
                             return (
                               <MouseHoverHandler
                                 key={subMenu.slug}
@@ -109,6 +122,10 @@ const Navbar = ({ activeTab, callback }: Props) => {
                                 width="full"
                                 padding={0}
                                 render={({ isHover }) => {
+                                  const isActiveSub = pathname?.includes(
+                                    subMenu?.link as string
+                                  );
+
                                   return (
                                     <MenuItem position="relative" padding={0}>
                                       <Menu
@@ -116,30 +133,38 @@ const Navbar = ({ activeTab, callback }: Props) => {
                                         placement="end-end"
                                         gutter={1}
                                       >
-                                        <MenuButton
+                                        <Link
+                                          href={subMenu?.link}
+                                          as={NextLink}
                                           width="full"
-                                          padding={4}
-                                          _hover={{
-                                            backgroundColor: "brand.primary",
-                                            color: "white",
-                                          }}
                                         >
-                                          <Flex
-                                            flexDirection="row"
-                                            gap={2}
-                                            alignItems="center"
-                                            justifyContent="space-between"
+                                          <MenuButton
+                                            width="full"
+                                            padding={4}
+                                            height="full"
+                                            {...((isActiveSub || isHover) && {
+                                              color: "white",
+                                              backgroundColor: "brand.primary",
+                                            })}
                                           >
-                                            {subMenu.label}
+                                            <Flex
+                                              flexDirection="row"
+                                              gap={2}
+                                              alignItems="center"
+                                              justifyContent="space-between"
+                                              width="full"
+                                            >
+                                              {subMenu.label}
 
-                                            {subMenu?.subSubMenus?.length && (
-                                              <Icon
-                                                as={FaChevronRight}
-                                                boxSize={3}
-                                              />
-                                            )}
-                                          </Flex>
-                                        </MenuButton>
+                                              {subMenu?.subSubMenus?.length && (
+                                                <Icon
+                                                  as={FaChevronRight}
+                                                  boxSize={3}
+                                                />
+                                              )}
+                                            </Flex>
+                                          </MenuButton>
+                                        </Link>
 
                                         {subMenu?.subSubMenus?.length && (
                                           <MenuList
@@ -150,18 +175,36 @@ const Navbar = ({ activeTab, callback }: Props) => {
                                           >
                                             {subMenu?.subSubMenus?.map(
                                               (subSubMenu) => {
+                                                const isActiveSubSub =
+                                                  pathname === subSubMenu?.link;
+
                                                 return (
-                                                  <MenuItem
+                                                  <Link
                                                     key={subSubMenu.slug}
-                                                    _hover={{
-                                                      backgroundColor:
-                                                        "brand.primary",
-                                                      color: "white",
-                                                    }}
-                                                    padding={4}
+                                                    href={subSubMenu?.link}
+                                                    as={NextLink}
+                                                    width="full"
+                                                    textDecoration="none"
                                                   >
-                                                    {subSubMenu.label}
-                                                  </MenuItem>
+                                                    <MenuItem
+                                                      _hover={{
+                                                        backgroundColor:
+                                                          "brand.primary",
+                                                        color: "white",
+                                                      }}
+                                                      {...(isActiveSubSub && {
+                                                        color: "white",
+                                                        backgroundColor:
+                                                          "brand.primary",
+                                                      })}
+                                                      padding={4}
+                                                      textDecoration="none"
+                                                    >
+                                                      <Text textDecoration="none">
+                                                        {subSubMenu.label}
+                                                      </Text>
+                                                    </MenuItem>
+                                                  </Link>
                                                 );
                                               }
                                             )}

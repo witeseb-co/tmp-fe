@@ -11,7 +11,7 @@ export enum SUB_MENU_SLUG {
   "school-info_layout" = "school-info_layout",
   "school-info_model" = "school-info_model",
   "school-info_executive-generation" = "school-info_executive-generation",
-  "school-info_executive" = "school-info_executive",
+  "school-info_executive-management" = "school-info_executive-management",
 
   "personnel-info_subject-group" = "personnel-info_subject-group",
   "personnel-info_officer" = "personnel-info_officer",
@@ -57,7 +57,7 @@ export const navbarLinks: Array<LinkItemProps> = [
   },
   {
     label: "ข้อมูลทั่วไป",
-    link: "/school-info",
+    link: "/school-info/history",
     slug: MENU_SLUG["school-info"],
     subMenus: [
       {
@@ -82,14 +82,14 @@ export const navbarLinks: Array<LinkItemProps> = [
       },
       {
         label: "ฝ่ายบริหาร",
-        link: "/school-info_executive",
-        slug: SUB_MENU_SLUG["school-info_executive"],
+        link: "/school-info/executive-management",
+        slug: SUB_MENU_SLUG["school-info_executive-management"],
       },
     ],
   },
   {
     label: "ข้อมูลบุคลากร",
-    link: "/personnel-info",
+    link: "/personnel-info/subject-group",
     slug: MENU_SLUG["personnel-info"],
     subMenus: [
       {
@@ -155,7 +155,7 @@ export const navbarLinks: Array<LinkItemProps> = [
         slug: SUB_MENU_SLUG["personnel-info_officer"],
       },
       {
-        label: "นักการภารโรง/ลูกจ้างประจำ",
+        label: "นักการภารโรง ลูกจ้างประจำ",
         link: "/personnel-info/employee",
         slug: SUB_MENU_SLUG["personnel-info_employee"],
       },
@@ -163,7 +163,7 @@ export const navbarLinks: Array<LinkItemProps> = [
   },
   {
     label: "ข่าวทั้งหมด",
-    link: "/news",
+    link: "/news/press-release",
     slug: MENU_SLUG["news"],
     subMenus: [
       {

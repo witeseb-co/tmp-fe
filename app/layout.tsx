@@ -17,7 +17,7 @@ export default function RootLayout({
     <html lang="th" className={fonts.kanit.variable}>
       <body className={inter.className}>
         <Providers>
-          <MainLayout activeTab="home">{children}</MainLayout>
+          <MainLayout>{children}</MainLayout>
         </Providers>
       </body>
     </html>

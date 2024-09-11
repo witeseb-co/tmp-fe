@@ -5,13 +5,14 @@ import {
   useBreakpointValue,
   Button,
   Icon,
+  Link,
 } from "@chakra-ui/react";
 import { Card, HeadingUnderline } from "@/components";
 import { pressReleases } from "@/features/news/press-release/constants";
 import { events } from "@/features/news/event/constants";
 import { Slider } from "@/components";
-import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa6";
+import NextLink from "next/link";
 
 export const PressReleaseNews = () => {
   const settings = {
@@ -65,6 +66,7 @@ export const PressReleaseNews = () => {
               <Link
                 href={`/news/press-release/${pressReleases?.slug}`}
                 key={pressReleases.description}
+                as={NextLink}
               >
                 <Card
                   py={6}
@@ -134,6 +136,7 @@ export const EventNews = () => {
               <Link
                 href={`/news/press-release/${pressReleases?.slug}`}
                 key={pressReleases.description}
+                as={NextLink}
               >
                 <Card
                   py={6}

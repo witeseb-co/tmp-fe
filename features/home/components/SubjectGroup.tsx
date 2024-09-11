@@ -10,6 +10,7 @@ import {
 import { HeadingUnderline, MouseHoverHandler } from "@/components";
 import { FaFacebook } from "react-icons/fa6";
 import { fonts } from "@/app/fonts";
+import NextLink from "next/link";
 
 const groups = [
   {
@@ -80,6 +81,7 @@ export const SubjectGroup = () => {
                 height="full"
                 borderRadius="sm"
                 overflow="hidden"
+                as={NextLink}
               >
                 <MouseHoverHandler
                   height="full"
