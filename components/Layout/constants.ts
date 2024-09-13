@@ -10,7 +10,6 @@ export enum SUB_MENU_SLUG {
   "school-info_history" = "school-info_history",
   "school-info_layout" = "school-info_layout",
   "school-info_model" = "school-info_model",
-  "school-info_executive-generation" = "school-info_executive-generation",
   "school-info_executive-management" = "school-info_executive-management",
 
   "personnel-info_subject-group" = "personnel-info_subject-group",
@@ -76,12 +75,7 @@ export const navbarLinks: Array<LinkItemProps> = [
         slug: SUB_MENU_SLUG["school-info_model"],
       },
       {
-        label: "ทำเนียบผู้บริหาร",
-        link: "/school-info/executive-generation",
-        slug: SUB_MENU_SLUG["school-info_executive-generation"],
-      },
-      {
-        label: "ฝ่ายบริหาร",
+        label: "ทำเนียบบุคลากร",
         link: "/school-info/executive-management",
         slug: SUB_MENU_SLUG["school-info_executive-management"],
       },

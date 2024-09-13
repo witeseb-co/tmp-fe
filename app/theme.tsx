@@ -18,7 +18,7 @@ const theme: ThemeOverride = {
   colors: {
     brand: {
       primary: "#035eff",
-      secondary: "#FFC400",
+      secondary: "#eabf11",
       background: "#F4F4F9",
     },
   },

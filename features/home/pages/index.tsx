@@ -15,7 +15,7 @@ const HomePage = () => {
     <>
       <Container
         maxWidth="container.xl"
-        paddingY={{ base: 18, lg: 24 }}
+        paddingY={{ base: 18, lg: 12 }}
         paddingX={{ base: 4, md: 6 }}
       >
         <FirstBanner />
