@@ -7,7 +7,6 @@ import {
   AspectRatio,
   Divider,
 } from "@chakra-ui/react";
-import { HeadingUnderline } from "@/components";
 import { Contact } from "../components";
 
 const Page = () => {

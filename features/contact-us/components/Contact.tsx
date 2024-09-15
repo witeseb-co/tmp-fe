@@ -1,6 +1,14 @@
-import { Box, Heading, Grid, Icon, VStack, Text } from "@chakra-ui/react";
+import {
+  Box,
+  Heading,
+  Grid,
+  Icon,
+  VStack,
+  Text,
+  Link as ChakraLink,
+} from "@chakra-ui/react";
 import { HeadingUnderline } from "@/components";
-import { FaEnvelope, FaPhone, FaMapPin } from "react-icons/fa6";
+import { FaEnvelope, FaPhone, FaMapPin, FaFacebook } from "react-icons/fa6";
 
 const Address = () => {
   return (
@@ -56,6 +64,18 @@ const Address = () => {
           >
             {`โรงเรียนท่ามะกาปุญสิริวิทยา 65 หมู่ 5 ตำบลเขาสามสิบหาบ อำเภอท่ามะกา จังหวัดกาญจนบุรี 71120`}
           </Text>
+        </VStack>
+
+        <Icon as={FaFacebook} boxSize={8} />
+        <VStack alignItems="flex-start" justifyContent="center">
+          <ChakraLink
+            href="https://web.facebook.com/tmpschool"
+            isExternal
+            textDecoration="underline"
+            fontWeight="bold"
+          >
+            tmpschool
+          </ChakraLink>
         </VStack>
       </Grid>
     </Box>

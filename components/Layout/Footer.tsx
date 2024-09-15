@@ -109,7 +109,7 @@ const Footer = () => {
           <ChakraLink href="https://web.facebook.com/tmpschool" isExternal>
             <Icon as={FaFacebook} boxSize={8} />
           </ChakraLink>
-          <ChakraLink href="tel:034510671">
+          <ChakraLink href="tel:034510671" isExternal>
             <Icon as={FaPhone} boxSize={8} />
           </ChakraLink>
         </VStack>
