@@ -44,7 +44,7 @@ const MainLayout = ({ children }: PropsWithChildren<Props>) => {
           <Navbar />
         </Container>
       </Box>
-      <Box as="main" marginTop={20} marginBottom={4}>
+      <Box as="main" marginTop={20}>
         {children}
       </Box>
       <Footer />

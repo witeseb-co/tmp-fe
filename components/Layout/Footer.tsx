@@ -57,7 +57,7 @@ const Footer = () => {
           justifyContent="space-between"
         >
           <VStack alignItems={{ base: "center", md: "flex-start" }}>
-            <Text textAlign={{ base: "center", md: "left" }}>EMAIL:</Text>
+            <Text textAlign={{ base: "center", md: "left" }}>อีเมล:</Text>
             <Text
               as="a"
               fontStyle="normal"
