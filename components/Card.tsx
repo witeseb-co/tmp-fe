@@ -1,4 +1,5 @@
 import Image, { StaticImageData, ImageProps } from "next/image";
+
 import {
   Box,
   BoxProps,
@@ -11,6 +12,7 @@ import {
   AspectRatio,
   Badge,
   BadgeProps,
+  AspectRatioProps,
 } from "@chakra-ui/react";
 
 type Props = {
@@ -23,6 +25,7 @@ type Props = {
     label?: string;
     options?: BadgeProps;
   };
+  ratio?: AspectRatioProps["ratio"];
 } & BoxProps;
 export default function Card({
   image,
@@ -30,6 +33,7 @@ export default function Card({
   description,
   badge,
   alt,
+  ratio,
   ...props
 }: Props) {
   return (
@@ -42,12 +46,12 @@ export default function Card({
       overflow={"hidden"}
       {...props}
     >
-      <AspectRatio h={"210px"} ratio={4 / 3} mt={-6} mx={-6} mb={6}>
+      <AspectRatio ratio={ratio || 4 / 3} mt={-6} mx={-6} mb={6}>
         <Image
           src={image}
           fill
           alt={alt}
-          quality={85}
+          quality={99}
           style={{ objectFit: "cover" }}
         />
       </AspectRatio>
@@ -61,7 +65,7 @@ export default function Card({
         {heading && (
           <Heading
             color="gray.700"
-            fontSize={{ base: "lg", lg: "xl" }}
+            fontSize={{ base: "md", lg: "lg" }}
             fontWeight="normal"
             noOfLines={1}
           >

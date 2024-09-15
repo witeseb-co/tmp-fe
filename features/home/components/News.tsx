@@ -8,8 +8,7 @@ import {
   Link,
 } from "@chakra-ui/react";
 import { Card, HeadingUnderline } from "@/components";
-import { pressReleases } from "@/features/news/press-release/constants";
-import { events } from "@/features/news/event/constants";
+import { pressReleases, events } from "@/features/news/constants";
 import { Slider } from "@/components";
 import { FaArrowRight } from "react-icons/fa6";
 import NextLink from "next/link";
@@ -70,9 +69,12 @@ export const PressReleaseNews = () => {
               >
                 <Card
                   py={6}
-                  {...pressReleases}
+                  image={pressReleases?.image}
+                  heading={pressReleases?.heading as unknown as string}
+                  description={pressReleases?.description as unknown as string}
                   _hover={{ boxShadow: "lg" }}
                   transition="all 300ms ease"
+                  ratio={1076 / 1522}
                   alt={`news ${pressReleases.description}`}
                 />
               </Link>
@@ -140,9 +142,12 @@ export const EventNews = () => {
               >
                 <Card
                   py={6}
-                  {...pressReleases}
+                  image={pressReleases?.image}
+                  heading={pressReleases?.heading as unknown as string}
+                  description={pressReleases?.description as unknown as string}
                   _hover={{ boxShadow: "lg" }}
                   transition="all 300ms ease"
+                  ratio={1076 / 1522}
                   alt={`news ${pressReleases.description}`}
                 />
               </Link>

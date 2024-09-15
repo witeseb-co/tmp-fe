@@ -8,23 +8,7 @@ type PersonnelGroup = keyof typeof personnels;
 
 const Page = ({ params }: { params: { group: PersonnelGroup } }) => {
   const groupsInfo = personnels[params?.group];
-  // const pathname = useRouter();
-  // const params = new URLSearchParams(searchParams.toString());
 
-  // const currentSubsubMenuInfo = [
-  //   ...(navbarLinks
-  //     ?.find((menu) => menu.slug === "personnel-info")
-  //     ?.subMenus?.find(
-  //       (subMenu) => subMenu.slug === "personnel-info_subject-group"
-  //     )?.subSubMenus as any),
-  //   ...(navbarLinks
-  //     ?.find((menu) => menu.slug === "personnel-info")
-  //     ?.subMenus?.filter((item) =>
-  //       ["personnel-info_employee", "personnel-info_officer"]?.includes(
-  //         item?.slug
-  //       )
-  //     ) as any),
-  // ]?.find((item) => item?.link === pathname);
   return (
     <>
       <Flex gap={8} alignItems={"center"} justifyContent="center">
