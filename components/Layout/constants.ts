@@ -12,6 +12,7 @@ export enum SUB_MENU_SLUG {
   "school-info_model" = "school-info_model",
   "school-info_executive-management" = "school-info_executive-management",
 
+  "personnel-info_director" = "personnel-info_director",
   "personnel-info_subject-group" = "personnel-info_subject-group",
   "personnel-info_officer" = "personnel-info_officer",
   "personnel-info_employee" = "personnel-info_employee",
@@ -21,7 +22,7 @@ export enum SUB_MENU_SLUG {
 }
 export enum SUB_SUB_MENU_SLUG {
   "subject-group_science" = "subject-group_science",
-  "subject-group_technology" = "subject-group_technology",
+  // "subject-group_technology" = "subject-group_technology",
   "subject-group_mathematics" = "subject-group_mathematics",
   "subject-group_thai-language" = "subject-group_thai-language",
   "subject-group_foreign-language" = "subject-group_foreign-language",
@@ -29,7 +30,7 @@ export enum SUB_SUB_MENU_SLUG {
   "subject-group_vocational" = "subject-group_vocational",
   "subject-group_art" = "subject-group_art",
   "subject-group_physical" = "subject-group_physical",
-  "subject-group_guidance" = "subject-group_guidance",
+  // "subject-group_guidance" = "subject-group_guidance",
 }
 
 export type LinkItemProps = {
@@ -83,12 +84,17 @@ export const navbarLinks: Array<LinkItemProps> = [
   },
   {
     label: "ข้อมูลบุคลากร",
-    link: "/personnel-info/subject-group",
+    link: "/personnel-info/subject-group/science",
     slug: MENU_SLUG["personnel-info"],
     subMenus: [
       {
+        label: "ผู้อำนวยการ",
+        link: "/personnel-info/subject-group/director",
+        slug: SUB_MENU_SLUG["personnel-info_director"],
+      },
+      {
         label: "กลุ่มสาระการเรียนรู้",
-        link: "/personnel-info/subject-group",
+        link: "/personnel-info/subject-group/science",
         slug: SUB_MENU_SLUG["personnel-info_subject-group"],
         subSubMenus: [
           {
@@ -96,11 +102,11 @@ export const navbarLinks: Array<LinkItemProps> = [
             link: "/personnel-info/subject-group/science",
             slug: SUB_SUB_MENU_SLUG["subject-group_science"],
           },
-          {
-            label: "เทคโนโลยี",
-            link: "/personnel-info/subject-group/technology",
-            slug: SUB_SUB_MENU_SLUG["subject-group_technology"],
-          },
+          // {
+          //   label: "เทคโนโลยี",
+          //   link: "/personnel-info/subject-group/technology",
+          //   slug: SUB_SUB_MENU_SLUG["subject-group_technology"],
+          // },
           {
             label: "คณิตศาสตร์",
             link: "/personnel-info/subject-group/mathematics",
@@ -122,6 +128,11 @@ export const navbarLinks: Array<LinkItemProps> = [
             slug: SUB_SUB_MENU_SLUG["subject-group_social"],
           },
           {
+            label: "สุขศึกษา พละศึกษา",
+            link: "/personnel-info/subject-group/physical",
+            slug: SUB_SUB_MENU_SLUG["subject-group_physical"],
+          },
+          {
             label: "การงานอาชีพ",
             link: "/personnel-info/subject-group/vocational",
             slug: SUB_SUB_MENU_SLUG["subject-group_vocational"],
@@ -131,26 +142,16 @@ export const navbarLinks: Array<LinkItemProps> = [
             link: "/personnel-info/subject-group/art",
             slug: SUB_SUB_MENU_SLUG["subject-group_art"],
           },
-          {
-            label: "สุขศึกษา พละศึกษา",
-            link: "/personnel-info/subject-group/physical",
-            slug: SUB_SUB_MENU_SLUG["subject-group_physical"],
-          },
-          {
-            label: "แนะแนว",
-            link: "/personnel-info/subject-group/guidance",
-            slug: SUB_SUB_MENU_SLUG["subject-group_guidance"],
-          },
         ],
       },
       {
         label: "เจ้าหน้าที่สำนักงาน",
-        link: "/personnel-info/officer",
+        link: "/personnel-info/subject-group/officer",
         slug: SUB_MENU_SLUG["personnel-info_officer"],
       },
       {
         label: "นักการภารโรง ลูกจ้างประจำ",
-        link: "/personnel-info/employee",
+        link: "/personnel-info/subject-group/employee",
         slug: SUB_MENU_SLUG["personnel-info_employee"],
       },
     ],

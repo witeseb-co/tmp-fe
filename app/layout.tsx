@@ -1,7 +1,6 @@
 "use client";
 
 import { Inter } from "next/font/google";
-import "./globals.css";
 import { Providers } from "./providers";
 import { fonts } from "./fonts";
 import { MainLayout } from "@/components/Layout";

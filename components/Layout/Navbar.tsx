@@ -9,9 +9,8 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { navbarLinks } from "./constants";
-import { MENU_SLUG } from "./constants";
 import { useIsLessThanTablet } from "@/libs/hooks";
-import { MouseHoverHandler, WrapperCondition } from "@/components";
+import { MouseHoverHandler } from "@/components";
 import { fonts } from "@/app/fonts";
 import { FaChevronDown, FaChevronRight } from "react-icons/fa6";
 import NextLink from "next/link";
@@ -24,7 +23,7 @@ type Props = {
 const Navbar = ({ callback }: Props) => {
   const isLessThanTablet = useIsLessThanTablet();
   const pathname = usePathname();
-  console.log(pathname);
+
   return (
     <Flex
       as="nav"

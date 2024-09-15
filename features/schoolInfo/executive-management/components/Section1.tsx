@@ -1,4 +1,4 @@
-import { Container, Flex } from "@chakra-ui/react";
+import { Container, Flex, Box } from "@chakra-ui/react";
 import { HeadingUnderline } from "@/components";
 import Image from "next/image";
 import LayoutImage from "@/public/images/school-info/executive-generation.jpg";
@@ -19,8 +19,10 @@ const Section1 = () => {
         ทำเนียบบุคลากร
       </HeadingUnderline>
 
-      <Flex marginTop={10} alignItems="ทำเนียบบุคลากร" justifyContent="center">
-        <Image src={LayoutImage} alt="school" quality={99} priority />
+      <Flex marginTop={12} alignItems="ทำเนียบบุคลากร" justifyContent="center">
+        <Box rounded="md" overflow="hidden" boxShadow="dark-lg">
+          <Image src={LayoutImage} alt="school" quality={99} priority />
+        </Box>
       </Flex>
     </Container>
   );
