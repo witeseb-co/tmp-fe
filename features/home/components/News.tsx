@@ -98,7 +98,7 @@ export const EventNews = () => {
   };
 
   return (
-    <Box backgroundColor="brand.background">
+    <Box>
       <Container
         maxWidth="container.xl"
         paddingY={{ base: 10, lg: 20 }}

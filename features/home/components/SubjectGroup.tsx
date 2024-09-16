@@ -14,11 +14,7 @@ import NextLink from "next/link";
 
 const groups = [
   {
-    label: "วิทยาศาสตร์",
-    link: "https://www.facebook.com/TMV.Thaiofficial",
-  },
-  {
-    label: "เทคโนโลยี",
+    label: "วิทยาศาสตร์และเทคโนโลยี",
     link: "https://www.facebook.com/TMV.Thaiofficial",
   },
   {
@@ -56,7 +52,7 @@ const groups = [
 ];
 export const SubjectGroup = () => {
   return (
-    <Box backgroundColor="brand.secondary">
+    <Box backgroundColor="brand.background">
       <Container
         maxWidth="container.xl"
         paddingY={{ base: 10, lg: 20 }}
@@ -88,7 +84,7 @@ export const SubjectGroup = () => {
                   render={({ isHover }) => {
                     return (
                       <Flex
-                        backgroundColor="brand.background"
+                        backgroundColor="white"
                         paddingX={8}
                         paddingY={6}
                         gap={8}

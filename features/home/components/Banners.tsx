@@ -1,8 +1,12 @@
-import { Box, Grid, Link } from "@chakra-ui/react";
+import { Box, Grid, Link, AspectRatio } from "@chakra-ui/react";
 import { Slider } from "@/components";
 import Image from "next/image";
 import Banner1 from "@/public/images/home/banner-1.jpg";
-import Poster from "@/public/images/home/poster-1.jpg";
+import Banner2 from "@/public/images/home/banner-2.jpg";
+import Banner3 from "@/public/images/home/banner-3.jpg";
+import Banner4 from "@/public/images/home/banner-4.jpg";
+import Banner5 from "@/public/images/home/banner-5.jpg";
+import Director from "@/public/images/personnel-info/subject-group/director/1.jpg";
 import SecondWelcome1 from "@/public/images/home/second-banner/welcome-1.jpg";
 import SecondWelcome2 from "@/public/images/home/second-banner/welcome-2.jpg";
 
@@ -14,9 +18,10 @@ export const FirstBanner = () => {
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 8000,
+    adaptiveHeight: false,
   };
   return (
-    <Grid templateColumns="minmax(0, 3fr) minmax(0, 1fr)" gap={8}>
+    <Grid templateColumns="minmax(0, 3fr) minmax(0, 1fr)" gap={4}>
       <Box width="100%" position={"relative"}>
         <Slider
           width="100%"
@@ -24,12 +29,82 @@ export const FirstBanner = () => {
           arrowType="outline"
           paginationPosition="inner"
         >
-          <Image src={Banner1} alt="hero banner" />
-          <Image src={Banner1} alt="hero banner" />
-          <Image src={Banner1} alt="hero banner" />
-          <Image src={Banner1} alt="hero banner" />
-          <Image src={Banner1} alt="hero banner" />
-          <Image src={Banner1} alt="hero banner" />
+          <AspectRatio
+            ratio={600 / 400}
+            height={450}
+            borderRadius="md"
+            overflow="hidden"
+          >
+            <Image
+              src={Banner1}
+              alt="hero banner 1"
+              fill
+              style={{ objectFit: "cover" }}
+              sizes="800px"
+              priority
+              quality={99}
+            />
+          </AspectRatio>
+          <AspectRatio
+            ratio={600 / 400}
+            height={450}
+            borderRadius="md"
+            overflow="hidden"
+          >
+            <Image
+              fill
+              style={{ objectFit: "cover" }}
+              src={Banner2}
+              alt="hero banner 2"
+              sizes="800px"
+              quality={99}
+            />
+          </AspectRatio>
+          <AspectRatio
+            ratio={600 / 400}
+            height={450}
+            borderRadius="md"
+            overflow="hidden"
+          >
+            <Image
+              fill
+              style={{ objectFit: "cover" }}
+              src={Banner3}
+              alt="hero banner 3"
+              sizes="800px"
+              quality={99}
+            />
+          </AspectRatio>
+          <AspectRatio
+            ratio={600 / 400}
+            height={450}
+            borderRadius="md"
+            overflow="hidden"
+          >
+            <Image
+              fill
+              style={{ objectFit: "cover" }}
+              src={Banner4}
+              alt="hero banner 4"
+              sizes="800px"
+              quality={99}
+            />
+          </AspectRatio>
+          <AspectRatio
+            ratio={600 / 400}
+            height={450}
+            borderRadius="md"
+            overflow="hidden"
+          >
+            <Image
+              fill
+              style={{ objectFit: "cover" }}
+              src={Banner5}
+              alt="hero banner 5"
+              sizes="800px"
+              quality={99}
+            />
+          </AspectRatio>
         </Slider>
       </Box>
 
@@ -38,11 +113,18 @@ export const FirstBanner = () => {
         isExternal
         marginBottom={"16px"}
       >
-        <Image
-          src={Poster}
-          alt="poster"
-          style={{ objectFit: "cover", height: "100%" }}
-        />
+        <AspectRatio
+          ratio={1076 / 1522}
+          height={450}
+          borderRadius="md"
+          overflow="hidden"
+        >
+          <Image
+            src={Director}
+            alt="ผู้อำนวยการ"
+            style={{ objectFit: "cover" }}
+          />
+        </AspectRatio>
       </Link>
     </Grid>
   );
@@ -65,8 +147,34 @@ export const SecondBanner = () => {
         arrowType="outline"
         paginationPosition="inner"
       >
-        <Image src={SecondWelcome1} alt="welcome banner" />
-        <Image src={SecondWelcome2} alt="welcome banner" />
+        <Link
+          href="https://sites.google.com/view/pisatmpschool/home"
+          isExternal
+        >
+          <AspectRatio ratio={1232 / 308} borderRadius="md" overflow="hidden">
+            <Image
+              fill
+              style={{ objectFit: "cover" }}
+              src={SecondWelcome1}
+              alt="welcome banner"
+              quality={99}
+            />
+          </AspectRatio>
+        </Link>
+        <Link
+          href="https://sites.google.com/view/thamakapunsiriwittaya/"
+          isExternal
+        >
+          <AspectRatio ratio={1232 / 308} borderRadius="md" overflow="hidden">
+            <Image
+              fill
+              style={{ objectFit: "cover" }}
+              src={SecondWelcome2}
+              alt="welcome banner"
+              quality={99}
+            />
+          </AspectRatio>
+        </Link>
       </Slider>
     </Box>
   );

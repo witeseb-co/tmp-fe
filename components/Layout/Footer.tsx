@@ -8,6 +8,7 @@ import {
   Icon,
   Link as ChakraLink,
   HStack,
+  Divider,
 } from "@chakra-ui/react";
 import { navbarLinks } from "./constants";
 import Link from "next/link";
@@ -15,7 +16,7 @@ import { FaFacebook, FaPhone } from "react-icons/fa6";
 
 const Footer = () => {
   return (
-    <Box as="footer" backgroundColor="brand.secondary">
+    <Box as="footer" backgroundColor="brand.primary">
       <Container
         as={SimpleGrid}
         maxW="container.xl"
@@ -114,6 +115,7 @@ const Footer = () => {
           </ChakraLink>
         </VStack>
       </Container>
+      <Divider />
       <Flex
         alignItems="center"
         justifyContent="center"

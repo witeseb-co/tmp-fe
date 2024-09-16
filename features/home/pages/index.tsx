@@ -26,8 +26,8 @@ const HomePage = () => {
       </Container>
       <HeroSchool />
       <PressReleaseNews />
-      <SubjectGroup />
       <EventNews />
+      <SubjectGroup />
     </>
   );
 };
