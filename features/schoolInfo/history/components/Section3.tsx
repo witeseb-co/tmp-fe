@@ -6,6 +6,7 @@ import {
   SimpleGrid,
   Box,
 } from "@chakra-ui/react";
+import { fonts } from "@/app/fonts";
 import { HeadingUnderline } from "@/components";
 
 export const visions = [
@@ -62,7 +63,7 @@ export default Section3;
 
 type CardProps = (typeof visions)[number];
 
-const CardComponent = ({ description }: CardProps) => {
+export const CardComponent = ({ description }: CardProps) => {
   return (
     <Card padding={{ base: 6, lg: 10 }} shadow="xl" borderRadius="full">
       <CardBody
@@ -71,7 +72,11 @@ const CardComponent = ({ description }: CardProps) => {
         padding={0}
         alignItems="center"
       >
-        <Text textAlign="center" color="gray.600">
+        <Text
+          textAlign="center"
+          color="gray.600"
+          className={fonts?.kanit?.className}
+        >
           {description}
         </Text>
       </CardBody>

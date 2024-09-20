@@ -25,64 +25,62 @@ export const PressReleaseNews = () => {
   };
 
   return (
-    <Box backgroundColor="brand.background">
-      <Container
-        maxWidth="container.xl"
-        paddingY={{ base: 10, lg: 20 }}
-        paddingX={{ base: 4, md: 6 }}
-      >
-        <SimpleGrid columns={3}>
-          <HeadingUnderline
-            as="h2"
-            textAlign="center"
-            fontWeight="normal"
-            marginX="auto"
-            gridColumn={2}
-          >
-            ข่าวประชาสัมพันธ์
-          </HeadingUnderline>
-          <Button
-            as={Link}
-            href="/news/press-release"
-            variant="link"
-            fontWeight="normal"
-            alignItems="flex-end"
-            alignSelf="flex-end"
-            marginLeft="auto"
-            color="brand.primary"
-            textDecoration="underline"
-            rightIcon={
-              <Icon alignItems="flex-end" as={FaArrowRight} boxSize={4} />
-            }
-          >
-            ดูเพิ่มเติม
-          </Button>
-        </SimpleGrid>
+    <Container
+      maxWidth="container.xl"
+      paddingY={{ base: 10, lg: 20 }}
+      paddingX={{ base: 4, md: 6 }}
+    >
+      <SimpleGrid columns={3}>
+        <HeadingUnderline
+          as="h2"
+          textAlign="center"
+          fontWeight="normal"
+          marginX="auto"
+          gridColumn={2}
+        >
+          ข่าวประชาสัมพันธ์
+        </HeadingUnderline>
+        <Button
+          as={Link}
+          href="/news/press-release"
+          variant="link"
+          fontWeight="normal"
+          alignItems="flex-end"
+          alignSelf="flex-end"
+          marginLeft="auto"
+          color="brand.primary"
+          textDecoration="underline"
+          rightIcon={
+            <Icon alignItems="flex-end" as={FaArrowRight} boxSize={4} />
+          }
+        >
+          ดูเพิ่มเติม
+        </Button>
+      </SimpleGrid>
 
-        <Slider settings={settings} slideGap={"8px"} marginTop={8}>
-          {pressReleases?.map((pressReleases) => {
-            return (
-              <Link
-                href={`/news/press-release/${pressReleases?.slug}`}
-                key={pressReleases.description}
-                as={NextLink}
-              >
-                <Card
-                  py={6}
-                  image={pressReleases?.image}
-                  heading={pressReleases?.heading as unknown as string}
-                  description={pressReleases?.description as unknown as string}
-                  _hover={{ boxShadow: "lg" }}
-                  transition="all 300ms ease"
-                  ratio={1076 / 1522}
-                  alt={`news ${pressReleases.description}`}
-                />
-              </Link>
-            );
-          })}
-        </Slider>
-      </Container>
-    </Box>
+      <Slider settings={settings} slideGap={"8px"} marginTop={8}>
+        {pressReleases?.map((pressReleases) => {
+          return (
+            <Link
+              href={`/news/press-release/${pressReleases?.slug}`}
+              key={pressReleases.description}
+              as={NextLink}
+            >
+              <Card
+                py={6}
+                image={pressReleases?.image}
+                heading={pressReleases?.heading as unknown as string}
+                description={pressReleases?.description as unknown as string}
+                _hover={{ boxShadow: "lg" }}
+                transition="all 300ms ease"
+                ratio={1076 / 1522}
+                alt={`news ${pressReleases.description}`}
+              />
+            </Link>
+          );
+        })}
+      </Slider>
+    </Container>
   );
 };
 

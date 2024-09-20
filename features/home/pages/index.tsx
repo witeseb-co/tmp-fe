@@ -8,6 +8,7 @@ import {
   HeroSchool,
   SubjectGroup,
   EventNews,
+  Schema,
 } from "@/features/home/components";
 
 const HomePage = () => {
@@ -21,13 +22,19 @@ const HomePage = () => {
         <FirstBanner />
         <SecondBanner />
       </Container>
+
+      <HeroSchool />
+
+      <PressReleaseNews />
       <Container maxWidth="container.xl">
         <Divider padding={0} />
       </Container>
-      <HeroSchool />
-      <PressReleaseNews />
       <EventNews />
       <SubjectGroup />
+      <Container maxWidth="container.xl">
+        <Divider padding={0} borderColor="white" />
+      </Container>
+      <Schema />
     </>
   );
 };

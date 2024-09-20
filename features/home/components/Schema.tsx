@@ -1,0 +1,83 @@
+import { Container, Box, SimpleGrid, Divider, Link } from "@chakra-ui/react";
+import { HeadingUnderline } from "@/components";
+import { CardComponent } from "@/features/schoolInfo/history/components/Section3";
+
+export const Schema = () => {
+  return (
+    <Box>
+      <Container
+        maxWidth="container.xl"
+        paddingY={{ base: 10, lg: 20 }}
+        paddingX={{ base: 4, md: 6 }}
+      >
+        <HeadingUnderline
+          as="h2"
+          textAlign="center"
+          fontWeight="normal"
+          marginX="auto"
+          marginBottom={8}
+        >
+          โครงสร้างบริหาร
+        </HeadingUnderline>
+        <SimpleGrid columns={5} gap={4}>
+          {[
+            "ฝ่ายวิชาการ",
+            "ฝ่ายบุคคล",
+            "ฝ่ายงบประมาณ",
+            "ฝ่ายบริหารทั่วไป",
+            "ฝ่ายกิจการนักเรียน",
+          ]?.map((item) => {
+            return <CardComponent key={item} description={item} />;
+          })}
+        </SimpleGrid>
+      </Container>
+      <Container maxWidth="container.xl">
+        <Divider padding={0} />
+      </Container>
+      <Container
+        maxWidth="container.xl"
+        paddingY={{ base: 10, lg: 20 }}
+        paddingX={{ base: 4, md: 6 }}
+      >
+        <HeadingUnderline
+          as="h2"
+          textAlign="center"
+          fontWeight="normal"
+          marginX="auto"
+          marginBottom={8}
+        >
+          บริการของโรงเรียน
+        </HeadingUnderline>
+        <SimpleGrid columns={4} gap={4}>
+          {[
+            { label: "สลิปเงินเดือน", link: "https://sesaok.org/slip/" },
+            {
+              label: "MY OFFICE",
+              link: "https://sesaok.org/myoffice_2567/",
+            },
+            {
+              label: "Anywhere Anytime",
+              link: "https://sites.google.com/view/thamakapunsiriwittaya/",
+            },
+            {
+              label: "PISA",
+              link: "https://sites.google.com/view/pisatmpschool/home",
+            },
+            { label: "สพม.กาญจนบุรี", link: "http://www.sesaok.go.th/" },
+            {
+              label: "งานแผนงาน",
+              link: "https://drive.google.com/drive/folders/1YxeRysZhVRxeOxQ2JNIjFa679vSpVZ59?usp=sharing",
+            },
+            { label: "หลักสูตร", link: "" },
+          ]?.map((item) => {
+            return (
+              <Link key={item.label} href={item.link}>
+                <CardComponent description={item.label} />
+              </Link>
+            );
+          })}
+        </SimpleGrid>
+      </Container>
+    </Box>
+  );
+};
