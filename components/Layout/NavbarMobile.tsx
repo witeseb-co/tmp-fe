@@ -23,6 +23,7 @@ import { usePathname } from "next/navigation";
 import NextLink from "next/link";
 import { WrapperCondition } from "@/components";
 import { BsArrowRightShort } from "react-icons/bs";
+import { fonts } from "@/app/fonts";
 
 type Props = PropsWithChildren<{}>;
 
@@ -52,7 +53,7 @@ const NavbarComponent = ({ callback }: { callback: () => void }) => {
   const pathname = usePathname();
 
   return (
-    <Accordion allowToggle>
+    <Accordion allowToggle className={fonts?.kanit?.className}>
       {navbarLinks?.map((navbar, navbarIndex) => {
         const isActive =
           pathname !== "/"
@@ -85,6 +86,10 @@ const NavbarComponent = ({ callback }: { callback: () => void }) => {
                     background: "brand.primary",
                     color: "white",
                   })}
+                  _hover={{
+                    background: "brand.primary",
+                    color: "white",
+                  }}
                 >
                   <Box as="span" flex="1" textAlign="left">
                     {navbar?.label}
