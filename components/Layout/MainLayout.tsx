@@ -3,7 +3,7 @@ import type { PropsWithChildren } from "react";
 import Image from "next/image";
 import { MENU_SLUG } from "./constants";
 import Navbar from "./Navbar";
-// import NavbarMobile from "./NavbarMobile";
+import NavbarMobile from "./NavbarMobile";
 import Footer from "./Footer";
 import { useIsLessThanTablet } from "@/libs/hooks";
 import Logo from "@/public/images/logo.png";
@@ -40,8 +40,7 @@ const MainLayout = ({ children }: PropsWithChildren<Props>) => {
               quality={99}
             />
           </Link>
-          {/* {isLessThanTablet ? <NavbarMobile /> : <Navbar />} */}
-          <Navbar />
+          {isLessThanTablet ? <NavbarMobile /> : <Navbar />}
         </Container>
       </Box>
       <Box as="main" marginTop={20}>

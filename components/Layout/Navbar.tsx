@@ -9,7 +9,6 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { navbarLinks } from "./constants";
-import { useIsLessThanTablet } from "@/libs/hooks";
 import { MouseHoverHandler } from "@/components";
 import { fonts } from "@/app/fonts";
 import { FaChevronDown, FaChevronRight } from "react-icons/fa6";
@@ -21,48 +20,17 @@ type Props = {
 };
 
 const Navbar = ({ callback }: Props) => {
-  const isLessThanTablet = useIsLessThanTablet();
   const pathname = usePathname();
 
   return (
-    <Flex
-      as="nav"
-      {...(isLessThanTablet && {
-        height: "full",
-      })}
-    >
-      <Flex
-        as="ul"
-        listStyleType="none"
-        // gap={{ base: "2", md: "4", xl: "8" }}
-        // {...(isLessThanTablet && {
-        //   flexDirection: "column",
-        //   margin: "auto",
-        // })}
-      >
+    <Flex as="nav">
+      <Flex as="ul" listStyleType="none">
         {navbarLinks?.map((navbar) => {
           const isActive =
             pathname !== "/"
               ? pathname?.includes(navbar?.slug as string) &&
                 navbar.slug !== "home"
               : navbar.slug === "home";
-          // const isActive = true;
-          // const afterAttr = {
-          //   content: '" "',
-          //   transition: "all 250ms ease-in-out",
-          //   transformOrigin: "center",
-          //   position: "absolute",
-          //   width: isActive ? "100%" : "0",
-          //   height: "full",
-          //   bottom: 0,
-          //   left: 0,
-          //   zIndex: -1,
-          //   backgroundColor: "brand.primary",
-          //   ...(isLessThanTablet && {
-          //     height: "2px",
-          //     width: isActive ? "95%" : "0",
-          //   }),
-          // };
 
           return (
             <Flex
@@ -71,16 +39,6 @@ const Navbar = ({ callback }: Props) => {
               alignItems="center"
               position="relative"
               className={fonts?.kanit?.className}
-              // {...(isLessThanTablet && {
-              //   margin: "auto",
-              //   paddingY: 2,
-              // })}
-              // transition="all 250ms ease-in-out"
-              // _hover={{
-              //   backgroundColor: "brand.primary",
-              // }}
-              // color={isActive ? "white" : "gray.600"}
-              // _after={afterAttr}
             >
               <MouseHoverHandler
                 display="flex"
