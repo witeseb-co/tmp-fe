@@ -11,13 +11,18 @@ const Page = ({ params }: { params: { group: PersonnelGroup } }) => {
 
   return (
     <>
-      <Flex gap={8} alignItems={"center"} justifyContent="center">
+      <SimpleGrid
+        columns={{ base: 1, md: 2, lg: 3 }}
+        gap={8}
+        alignItems={"center"}
+        justifyContent="center"
+      >
         {groupsInfo?.map((info) => {
           return (
             <AspectRatio
               key={info}
               h={"500px"}
-              w="400px"
+              width="full"
               maxW="100%"
               ratio={1076 / 1522}
               boxShadow="dark-lg"
@@ -33,7 +38,7 @@ const Page = ({ params }: { params: { group: PersonnelGroup } }) => {
             </AspectRatio>
           );
         })}
-      </Flex>
+      </SimpleGrid>
     </>
   );
 };

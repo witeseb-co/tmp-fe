@@ -124,7 +124,7 @@ const NavbarComponent = ({ callback }: { callback: () => void }) => {
                                 <> {children}</>
                               ) : (
                                 <Link
-                                  href={navbar?.link}
+                                  href={subNavbar?.link}
                                   as={NextLink}
                                   onClick={callback}
                                 >

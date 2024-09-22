@@ -42,7 +42,7 @@ const MainLayout = ({ children }: PropsWithChildren<Props>) => {
           {isLessThanTablet ? <NavbarMobile /> : <Navbar />}
         </Container>
       </Box>
-      <Box as="main" marginTop={20}>
+      <Box as="main" marginTop={isLessThanTablet ? 14 : 20}>
         {children}
       </Box>
       <Footer />
