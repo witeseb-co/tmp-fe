@@ -1,3 +1,8 @@
 import Page from "@/features/contact-us/pages";
+import type { Metadata } from "next";
 
 export default Page;
+
+export const metadata: Metadata = {
+  title: "โรงเรียนท่ามะกาปุญสิริวิทยา",
+};

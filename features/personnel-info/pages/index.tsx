@@ -1,6 +1,6 @@
 "use client";
 
-import { Flex, SimpleGrid, AspectRatio } from "@chakra-ui/react";
+import { SimpleGrid, AspectRatio } from "@chakra-ui/react";
 import { personnels } from "../constants";
 import Image from "next/image";
 
