@@ -6,19 +6,26 @@ import {
   Button,
   Icon,
   Link,
+  Grid,
 } from "@chakra-ui/react";
 import { Card, HeadingUnderline } from "@/components";
 import { pressReleases, events } from "@/features/news/constants";
 import { Slider } from "@/components";
 import { FaArrowRight } from "react-icons/fa6";
 import NextLink from "next/link";
+import { useIsLessThanTablet } from "@/libs/hooks";
 
 export const PressReleaseNews = () => {
+  const slidesToShow = useBreakpointValue(
+    { base: 1, md: 2, lg: 4 },
+    { ssr: true }
+  ) as number;
+  const isLessThanTablet = useIsLessThanTablet();
   const settings = {
     dots: true,
-    infinite: (pressReleases?.length || 0) > 4,
+    infinite: (pressReleases?.length || 0) > slidesToShow,
     speed: 500,
-    slidesToShow: useBreakpointValue({ base: 1, md: 2, lg: 4 }, { ssr: true }),
+    slidesToShow: slidesToShow,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 8000,
@@ -30,13 +37,14 @@ export const PressReleaseNews = () => {
       paddingY={{ base: 10, lg: 20 }}
       paddingX={{ base: 4, md: 6 }}
     >
-      <SimpleGrid columns={3}>
+      <Grid templateColumns="1fr 1fr 1fr">
         <HeadingUnderline
           as="h2"
           textAlign="center"
           fontWeight="normal"
           marginX="auto"
           gridColumn={2}
+          width="max-content"
         >
           ข่าวประชาสัมพันธ์
         </HeadingUnderline>
@@ -54,9 +62,9 @@ export const PressReleaseNews = () => {
             <Icon alignItems="flex-end" as={FaArrowRight} boxSize={4} />
           }
         >
-          ดูเพิ่มเติม
+          {!isLessThanTablet && "ดูเพิ่มเติม"}
         </Button>
-      </SimpleGrid>
+      </Grid>
 
       <Slider settings={settings} slideGap={"8px"} marginTop={8}>
         {pressReleases?.map((pressReleases) => {
@@ -65,6 +73,7 @@ export const PressReleaseNews = () => {
               href={`/news/press-release/${pressReleases?.slug}`}
               key={pressReleases.description}
               as={NextLink}
+              alignSelf="center"
             >
               <Card
                 py={6}
@@ -85,11 +94,17 @@ export const PressReleaseNews = () => {
 };
 
 export const EventNews = () => {
+  const isLessThanTablet = useIsLessThanTablet();
+  const slidesToShow = useBreakpointValue(
+    { base: 1, md: 2, lg: 4 },
+    { ssr: true }
+  ) as number;
+
   const settings = {
     dots: true,
-    infinite: (pressReleases?.length || 0) > 4,
+    infinite: (pressReleases?.length || 0) > slidesToShow,
     speed: 500,
-    slidesToShow: useBreakpointValue({ base: 1, md: 2, lg: 4 }, { ssr: true }),
+    slidesToShow: slidesToShow,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 8000,
@@ -102,15 +117,16 @@ export const EventNews = () => {
         paddingY={{ base: 10, lg: 20 }}
         paddingX={{ base: 4, md: 6 }}
       >
-        <SimpleGrid columns={3}>
+        <Grid templateColumns="1fr 1fr 1fr">
           <HeadingUnderline
             as="h2"
             textAlign="center"
             fontWeight="normal"
             marginX="auto"
             gridColumn={2}
+            width="max-content"
           >
-            ข่าวกิจกรรมโรงเรียน{" "}
+            {"ข่าวกิจกรรมโรงเรียน"}
           </HeadingUnderline>
           <Button
             as={Link}
@@ -126,9 +142,9 @@ export const EventNews = () => {
               <Icon alignItems="flex-end" as={FaArrowRight} boxSize={4} />
             }
           >
-            ดูเพิ่มเติม
+            {!isLessThanTablet && "ดูเพิ่มเติม"}
           </Button>
-        </SimpleGrid>
+        </Grid>
 
         <Slider settings={settings} slideGap={"8px"} marginTop={8}>
           {events?.map((pressReleases) => {
@@ -137,6 +153,7 @@ export const EventNews = () => {
                 href={`/news/press-release/${pressReleases?.slug}`}
                 key={pressReleases.description}
                 as={NextLink}
+                alignSelf="center"
               >
                 <Card
                   py={6}

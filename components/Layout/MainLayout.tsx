@@ -1,7 +1,6 @@
 import { Box, Container, Link } from "@chakra-ui/react";
 import type { PropsWithChildren } from "react";
 import Image from "next/image";
-import { MENU_SLUG } from "./constants";
 import Navbar from "./Navbar";
 import NavbarMobile from "./NavbarMobile";
 import Footer from "./Footer";

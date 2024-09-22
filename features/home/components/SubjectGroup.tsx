@@ -5,12 +5,14 @@ import {
   Flex,
   Icon,
   Text,
+  useBreakpointValue,
   Link,
 } from "@chakra-ui/react";
 import { HeadingUnderline, MouseHoverHandler } from "@/components";
 import { FaFacebook } from "react-icons/fa6";
 import { fonts } from "@/app/fonts";
 import NextLink from "next/link";
+import { useIsLessThanTablet } from "@/libs/hooks";
 
 const groups = [
   {
@@ -51,6 +53,8 @@ const groups = [
   },
 ];
 export const SubjectGroup = () => {
+  const isLessThanTablet = useIsLessThanTablet();
+
   return (
     <Box backgroundColor="brand.background">
       <Container
@@ -66,7 +70,7 @@ export const SubjectGroup = () => {
         >
           กลุ่มสาระการเรียนรู้
         </HeadingUnderline>
-        <SimpleGrid columns={3} marginTop={8} gap={3}>
+        <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} marginTop={8} gap={3}>
           {groups?.map((group) => {
             return (
               <Link

@@ -1,4 +1,10 @@
-import { Box, Grid, Link, AspectRatio } from "@chakra-ui/react";
+import {
+  Box,
+  Grid,
+  Link,
+  AspectRatio,
+  useBreakpointValue,
+} from "@chakra-ui/react";
 import { Slider } from "@/components";
 import Image from "next/image";
 import Banner1 from "@/public/images/home/banner-1.jpg";
@@ -20,8 +26,15 @@ export const FirstBanner = () => {
     autoplaySpeed: 8000,
     adaptiveHeight: false,
   };
+
   return (
-    <Grid templateColumns="minmax(0, 3fr) minmax(0, 1fr)" gap={4}>
+    <Grid
+      templateColumns={{
+        base: "minmax(0, 1fr)",
+        md: "minmax(0, 3fr) minmax(0, 1fr)",
+      }}
+      gap={{ base: 0, md: 2, lg: 4 }}
+    >
       <Box width="100%" position={"relative"}>
         <Slider
           width="100%"

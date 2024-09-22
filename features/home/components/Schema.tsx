@@ -1,8 +1,12 @@
 import { Container, Box, SimpleGrid, Divider, Link } from "@chakra-ui/react";
 import { HeadingUnderline } from "@/components";
 import { CardComponent } from "@/features/schoolInfo/history/components/Section3";
+import { useIsLessThanTablet } from "@/libs/hooks";
+import { useBreakpointValue } from "@chakra-ui/react";
 
 export const Schema = () => {
+  const isLessThanTablet = useIsLessThanTablet();
+
   return (
     <Box>
       <Container
@@ -19,7 +23,7 @@ export const Schema = () => {
         >
           โครงสร้างบริหาร
         </HeadingUnderline>
-        <SimpleGrid columns={5} gap={4}>
+        <SimpleGrid columns={{ base: 1, md: 2, lg: 5 }} gap={4}>
           {[
             "ฝ่ายวิชาการ",
             "ฝ่ายบุคคล",
@@ -48,7 +52,7 @@ export const Schema = () => {
         >
           บริการของโรงเรียน
         </HeadingUnderline>
-        <SimpleGrid columns={4} gap={4}>
+        <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} gap={4}>
           {[
             { label: "สลิปเงินเดือน", link: "https://sesaok.org/slip/" },
             {
