@@ -19,29 +19,11 @@ const Page = ({
   return (
     <>
       <SimpleGrid
-        columns={3}
+        columns={{ base: 1, md: 2, lg: 3 }}
         gap={8}
         alignItems={"center"}
         justifyContent="center"
       >
-        {/* {news[params.newsType]?.map((new) => {
-            return (
-              <Link
-                href={`/news/press-release/${new?.slug}`}
-                key={new?.description}
-                as={NextLink}
-              >
-                <Card
-                  py={6}
-                  {...new}
-                  _hover={{ boxShadow: "lg" }}
-                  transition="all 300ms ease"
-                  alt={`news ${new.description}`}
-                />
-              </Link>
-            );
-          })} */}
-
         {currentNews?.map((news) => {
           return (
             <Link

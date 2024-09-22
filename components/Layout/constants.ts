@@ -84,7 +84,7 @@ export const navbarLinks: Array<LinkItemProps> = [
   },
   {
     label: "ข้อมูลบุคลากร",
-    link: "/personnel-info/subject-group/science",
+    link: "/personnel-info/subject-group/director",
     slug: MENU_SLUG["personnel-info"],
     subMenus: [
       {
