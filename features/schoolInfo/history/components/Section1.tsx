@@ -9,6 +9,7 @@ import {
 } from "@chakra-ui/react";
 import { HeadingUnderline } from "@/components";
 import Image from "next/image";
+import SchoolImage from "@/public/images/school-info/school.jpg";
 
 const Section1 = () => {
   return (
@@ -34,7 +35,7 @@ const Section1 = () => {
         borderRadius="xl"
       >
         <Image
-          src="http://www.tmv.ac.th/images/Web_System/logo/photo_school.png"
+          src={SchoolImage}
           alt="school"
           style={{ objectFit: "contain" }}
           quality={99}
