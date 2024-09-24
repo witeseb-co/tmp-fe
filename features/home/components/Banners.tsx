@@ -15,6 +15,7 @@ import Banner5 from "@/public/images/home/banner-5.jpg";
 import Director from "@/public/images/personnel-info/subject-group/director/1.jpg";
 import SecondWelcome1 from "@/public/images/home/second-banner/welcome-1.jpg";
 import SecondWelcome2 from "@/public/images/home/second-banner/welcome-2.jpg";
+import SecondWelcome3 from "@/public/images/home/second-banner/welcome-3.jpg";
 
 export const FirstBanner = () => {
   const settings = {
@@ -183,6 +184,20 @@ export const SecondBanner = () => {
               fill
               style={{ objectFit: "cover" }}
               src={SecondWelcome2}
+              alt="welcome banner"
+              quality={99}
+            />
+          </AspectRatio>
+        </Link>
+        <Link
+          href="https://sites.google.com/view/tmpita?usp=sharing"
+          isExternal
+        >
+          <AspectRatio ratio={1920 / 491} borderRadius="md" overflow="hidden">
+            <Image
+              fill
+              style={{ objectFit: "cover" }}
+              src={SecondWelcome3}
               alt="welcome banner"
               quality={99}
             />

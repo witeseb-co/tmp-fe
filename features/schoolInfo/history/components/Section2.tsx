@@ -24,7 +24,7 @@ const Section2 = () => {
           fontWeight="normal"
           margin={{ base: "auto", md: "0" }}
         >
-          โรงเรียนท่ามะกาปัญสิรวิทยา
+          โรงเรียนท่ามะกาปุญสิริวิทยา
         </HeadingUnderline>
         <Text whiteSpace="pre-line" color="gray.600" as="p">
           {`

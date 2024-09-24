@@ -6,6 +6,7 @@ import {
   Text,
   Divider,
   Box,
+  Flex,
 } from "@chakra-ui/react";
 import { HeadingUnderline } from "@/components";
 import Image from "next/image";
@@ -27,7 +28,12 @@ const Section1 = () => {
         ประวัติโรงเรียน
       </HeadingUnderline>
 
-      <AspectRatio
+      <Flex marginTop={12} alignItems="center" justifyContent="center">
+        <Box rounded="md" overflow="hidden" boxShadow="dark-lg">
+          <Image src={SchoolImage} alt="แผนผังโรงเรียน" quality={99} priority />
+        </Box>
+      </Flex>
+      {/* <AspectRatio
         ratio={53 / 16}
         height={{ base: 200, md: 250, lg: 400 }}
         marginTop={8}
@@ -42,7 +48,7 @@ const Section1 = () => {
           priority
           fill
         />
-      </AspectRatio>
+      </AspectRatio> */}
     </Container>
   );
 };

@@ -73,9 +73,13 @@ export const Schema = () => {
               link: "https://drive.google.com/drive/folders/1YxeRysZhVRxeOxQ2JNIjFa679vSpVZ59?usp=sharing",
             },
             { label: "หลักสูตร", link: "" },
+            {
+              label: "ITA",
+              link: "https://sites.google.com/view/tmpita?usp=sharing",
+            },
           ]?.map((item) => {
             return (
-              <Link key={item.label} href={item.link}>
+              <Link key={item.label} href={item.link} isExternal>
                 <CardComponent description={item.label} />
               </Link>
             );

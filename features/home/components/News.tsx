@@ -82,7 +82,7 @@ export const PressReleaseNews = () => {
                 description={pressReleases?.description as unknown as string}
                 _hover={{ boxShadow: "lg" }}
                 transition="all 300ms ease"
-                ratio={1076 / 1522}
+                ratio={1748 / 1240}
                 alt={`news ${pressReleases.description}`}
               />
             </Link>
