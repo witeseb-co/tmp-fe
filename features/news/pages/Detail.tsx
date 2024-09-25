@@ -29,20 +29,31 @@ const Page = ({
 
       <Breadcrumb marginTop={8} color="gray.600" fontSize="small">
         <BreadcrumbItem fontWeight="bold">
-          <BreadcrumbLink href="/" as={NextLink}>
+          <BreadcrumbLink href="/" as={NextLink} isTruncated>
             หน้าหลัก
           </BreadcrumbLink>
         </BreadcrumbItem>
 
         <BreadcrumbItem fontWeight="bold">
-          <BreadcrumbLink href={`/news/${params.newsType}`} as={NextLink}>
+          <BreadcrumbLink
+            href={`/news/${params.newsType}`}
+            as={NextLink}
+            isTruncated
+          >
             {params.newsType === "press-release"
               ? "ข่าวประชาสัมพันธ์"
               : "ข่าวกิจกรรม"}
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbItem isCurrentPage>
-          <BreadcrumbLink href="#">{news?.heading}</BreadcrumbLink>
+          <BreadcrumbLink
+            href="#"
+            isCurrentPage
+            maxWidth={"100%"}
+            noOfLines={1}
+          >
+            {news?.heading}
+          </BreadcrumbLink>
         </BreadcrumbItem>
       </Breadcrumb>
 
