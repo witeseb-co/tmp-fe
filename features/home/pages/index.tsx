@@ -30,11 +30,12 @@ const HomePage = () => {
         <Divider padding={0} />
       </Container>
       <EventNews />
-      <SubjectGroup />
       <Container maxWidth="container.xl">
-        <Divider padding={0} borderColor="white" />
+        <Divider padding={0} />
       </Container>
+
       <Schema />
+      <SubjectGroup />
     </>
   );
 };

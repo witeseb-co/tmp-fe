@@ -37,7 +37,7 @@ export const PressReleaseNews = () => {
       paddingY={{ base: 10, lg: 20 }}
       paddingX={{ base: 4, md: 6 }}
     >
-      <Grid templateColumns="1fr 1fr 1fr">
+      <Grid templateColumns="1fr auto 1fr">
         <HeadingUnderline
           as="h2"
           textAlign="center"
@@ -117,7 +117,7 @@ export const EventNews = () => {
         paddingY={{ base: 10, lg: 20 }}
         paddingX={{ base: 4, md: 6 }}
       >
-        <Grid templateColumns="1fr 1fr 1fr">
+        <Grid templateColumns="1fr auto 1fr">
           <HeadingUnderline
             as="h2"
             textAlign="center"

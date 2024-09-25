@@ -35,7 +35,7 @@ export const Schema = () => {
           })}
         </SimpleGrid>
       </Container>
-      <Container maxWidth="container.xl">
+      <Container maxWidth="container.sm">
         <Divider padding={0} />
       </Container>
       <Container
