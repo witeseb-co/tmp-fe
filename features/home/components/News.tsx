@@ -150,7 +150,7 @@ export const EventNews = () => {
           {events?.map((pressReleases) => {
             return (
               <Link
-                href={`/news/press-release/${pressReleases?.slug}`}
+                href={`/news/event/${pressReleases?.slug}`}
                 key={pressReleases.description}
                 as={NextLink}
                 alignSelf="center"
