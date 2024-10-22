@@ -22,7 +22,7 @@ export const events = [
   {
     slug: "1",
     image: event1,
-    heading: "ประกาศประชุมผู้ปกครอง",
+    heading: "กิจกรรมวันภาษาไทย",
     description: null,
   },
   {
@@ -78,7 +78,7 @@ export const events = [
 export const pressReleases = [
   {
     slug: "press-release-9",
-    heading: "บริจาคตู้กดน้ำเย็นแบบ 2 หัว",
+    heading: "ประกาศประชุมผู้ปกครอง",
     image: pressRelease9,
     description: null,
   },
