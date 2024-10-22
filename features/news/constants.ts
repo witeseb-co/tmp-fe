@@ -16,12 +16,13 @@ import pressRelease5 from "@/public/images/news/press-release/5.jpg";
 import pressRelease6 from "@/public/images/news/press-release/6.jpg";
 import pressRelease7 from "@/public/images/news/press-release/7.jpg";
 import pressRelease8 from "@/public/images/news/press-release/8.jpg";
+import pressRelease9 from "@/public/images/news/press-release/9.jpg";
 
 export const events = [
   {
     slug: "1",
     image: event1,
-    heading: "กิจกรรมวันภาษาไทย",
+    heading: "ประกาศประชุมผู้ปกครอง",
     description: null,
   },
   {
@@ -75,6 +76,12 @@ export const events = [
 ];
 
 export const pressReleases = [
+  {
+    slug: "press-release-9",
+    heading: "บริจาคตู้กดน้ำเย็นแบบ 2 หัว",
+    image: pressRelease9,
+    description: null,
+  },
   {
     slug: "press-release-1",
     heading: "บริจาคตู้กดน้ำเย็นแบบ 2 หัว",
