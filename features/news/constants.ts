@@ -7,6 +7,31 @@ import event6 from "@/public/images/news/event/6.jpg";
 import event7 from "@/public/images/news/event/7.jpg";
 import event8 from "@/public/images/news/event/8.jpg";
 import event9 from "@/public/images/news/event/9.jpg";
+import event10 from "@/public/images/news/event/10.jpg";
+import event11 from "@/public/images/news/event/11.jpg";
+import event12 from "@/public/images/news/event/12.jpg";
+import event13 from "@/public/images/news/event/13.jpg";
+import event14 from "@/public/images/news/event/14.jpg";
+import event15 from "@/public/images/news/event/15.jpg";
+import event16 from "@/public/images/news/event/16.jpg";
+import event17 from "@/public/images/news/event/17.jpg";
+import event18 from "@/public/images/news/event/18.jpg";
+import event19 from "@/public/images/news/event/19.jpg";
+import event20 from "@/public/images/news/event/20.jpg";
+import event21 from "@/public/images/news/event/21.jpg";
+import event22 from "@/public/images/news/event/22.jpg";
+import event23 from "@/public/images/news/event/23.jpg";
+import event24 from "@/public/images/news/event/24.jpg";
+import event25 from "@/public/images/news/event/25.jpg";
+import event26 from "@/public/images/news/event/26.jpg";
+import event27 from "@/public/images/news/event/27.jpg";
+import event28 from "@/public/images/news/event/28.jpg";
+import event29 from "@/public/images/news/event/29.jpg";
+import event30 from "@/public/images/news/event/30.jpg";
+import event31 from "@/public/images/news/event/31.jpg";
+import event32 from "@/public/images/news/event/32.jpg";
+import event33 from "@/public/images/news/event/33.jpg";
+import event34 from "@/public/images/news/event/34.jpg";
 
 import pressRelease1 from "@/public/images/news/press-release/1.jpg";
 import pressRelease2 from "@/public/images/news/press-release/2.jpg";
@@ -71,6 +96,156 @@ export const events = [
     slug: "9",
     image: event9,
     heading: "กิจกรรมวันวิทยาศาสตร์ คณิตศาสตร์ และงานห้องสมุด",
+    description: null,
+  },
+  {
+    slug: "10",
+    image: event10,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "11",
+    image: event11,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "12",
+    image: event12,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "13",
+    image: event13,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "14",
+    image: event14,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "15",
+    image: event15,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "16",
+    image: event16,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "17",
+    image: event17,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "18",
+    image: event18,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "19",
+    image: event19,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "20",
+    image: event20,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "21",
+    image: event21,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "22",
+    image: event22,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "23",
+    image: event23,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "24",
+    image: event24,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "25",
+    image: event25,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "26",
+    image: event26,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "27",
+    image: event27,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "28",
+    image: event28,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "29",
+    image: event29,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "30",
+    image: event30,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "31",
+    image: event31,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "32",
+    image: event32,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "33",
+    image: event33,
+    heading: "ข่าวกิจกรรม",
+    description: null,
+  },
+  {
+    slug: "34",
+    image: event34,
+    heading: "ข่าวกิจกรรม",
     description: null,
   },
 ];

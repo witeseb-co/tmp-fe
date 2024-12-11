@@ -12,6 +12,7 @@ import Banner2 from "@/public/images/home/banner-2.jpg";
 import Banner3 from "@/public/images/home/banner-3.jpg";
 import Banner4 from "@/public/images/home/banner-4.jpg";
 import Banner5 from "@/public/images/home/banner-5.jpg";
+import Banner6 from "@/public/images/home/banner-6.jpg";
 import Director from "@/public/images/personnel-info/subject-group/director/1.jpg";
 import SecondWelcome1 from "@/public/images/home/second-banner/welcome-1.jpg";
 import SecondWelcome2 from "@/public/images/home/second-banner/welcome-2.jpg";
@@ -115,6 +116,21 @@ export const FirstBanner = () => {
               style={{ objectFit: "cover" }}
               src={Banner5}
               alt="hero banner 5"
+              sizes="800px"
+              quality={99}
+            />
+          </AspectRatio>
+          <AspectRatio
+            ratio={600 / 400}
+            height={450}
+            borderRadius="md"
+            overflow="hidden"
+          >
+            <Image
+              fill
+              style={{ objectFit: "cover" }}
+              src={Banner6}
+              alt="hero banner 6"
               sizes="800px"
               quality={99}
             />
