@@ -23,15 +23,26 @@ export const Schema = () => {
         >
           โครงสร้างบริหาร
         </HeadingUnderline>
-        <SimpleGrid columns={{ base: 1, md: 2, lg: 5 }} gap={4}>
+        <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={4}>
           {[
-            "ฝ่ายวิชาการ",
-            "ฝ่ายบุคคล",
-            "ฝ่ายงบประมาณ",
-            "ฝ่ายบริหารทั่วไป",
-            "ฝ่ายกิจการนักเรียน",
+            { label: "ฝ่ายวิชาการ", link: "" },
+            { label: "ฝ่ายบุคคล", link: "" },
+            { label: "ฝ่ายงบประมาณ", link: "" },
+            { label: "ฝ่ายบริหารทั่วไป", link: "" },
+            { label: "ฝ่ายกิจการนักเรียน", link: "" },
+            {
+              label: "งานนโยบายและแผน",
+              link: "https://sites.google.com/view/antmp/%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B9%81%E0%B8%A3%E0%B8%81?authuser=0",
+            },
           ]?.map((item) => {
-            return <CardComponent key={item} description={item} />;
+            if (item.link) {
+              return (
+                <Link key={item.label} href={item.link} isExternal>
+                  <CardComponent description={item.label} />
+                </Link>
+              );
+            }
+            return <CardComponent key={item.label} description={item.label} />;
           })}
         </SimpleGrid>
       </Container>
