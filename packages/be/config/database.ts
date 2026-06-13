@@ -9,6 +9,12 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
   // cert chain — overriding our explicit ssl options. Strip it so the `ssl`
   // config below (rejectUnauthorized) actually takes effect.
   const rawDatabaseUrl = env('DATABASE_URL');
+  // Whether the URL itself asked for TLS. If so we must NOT downgrade to a
+  // plaintext connection when stripping sslmode — keep TLS on regardless of
+  // DATABASE_SSL, just with the operator-controlled verification level below.
+  const urlRequestedSsl =
+    !!rawDatabaseUrl &&
+    /[?&]sslmode=(require|prefer|verify-[a-z]+)/i.test(rawDatabaseUrl);
   const databaseUrl = rawDatabaseUrl
     ? rawDatabaseUrl
         .replace(/([?&])sslmode=[^&]*/gi, '$1')
@@ -16,6 +22,14 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
         .replace(/\?&/, '?')
         .replace(/&&+/g, '&')
     : undefined;
+  const postgresSsl = (env.bool('DATABASE_SSL', false) || urlRequestedSsl) && {
+    key: env('DATABASE_SSL_KEY', undefined),
+    cert: env('DATABASE_SSL_CERT', undefined),
+    ca: env('DATABASE_SSL_CA', undefined),
+    capath: env('DATABASE_SSL_CAPATH', undefined),
+    cipher: env('DATABASE_SSL_CIPHER', undefined),
+    rejectUnauthorized: env.bool('DATABASE_SSL_REJECT_UNAUTHORIZED', true),
+  };
 
   const connections = {
     mysql: {
@@ -44,14 +58,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
         database: env('DATABASE_NAME', 'strapi'),
         user: env('DATABASE_USERNAME', 'strapi'),
         password: env('DATABASE_PASSWORD', 'strapi'),
-        ssl: env.bool('DATABASE_SSL', false) && {
-          key: env('DATABASE_SSL_KEY', undefined),
-          cert: env('DATABASE_SSL_CERT', undefined),
-          ca: env('DATABASE_SSL_CA', undefined),
-          capath: env('DATABASE_SSL_CAPATH', undefined),
-          cipher: env('DATABASE_SSL_CIPHER', undefined),
-          rejectUnauthorized: env.bool('DATABASE_SSL_REJECT_UNAUTHORIZED', true),
-        },
+        ssl: postgresSsl,
         schema: env('DATABASE_SCHEMA', 'public'),
       },
       pool: { min: env.int('DATABASE_POOL_MIN', 2), max: env.int('DATABASE_POOL_MAX', 10) },
