@@ -48,6 +48,7 @@ export default {
       'api::article.article.findOne',
       'api::hero-banner.hero-banner.find',
       'api::hero-banner.hero-banner.findOne',
+      'api::popup.popup.find',
     ]);
 
     // Idempotent: seed the legacy content on first run only.

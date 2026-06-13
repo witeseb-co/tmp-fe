@@ -9,20 +9,24 @@ import {
   SubjectGroup,
   EventNews,
   Schema,
+  HomePopup,
 } from "@/features/home/components";
-import type { HeroBanner, NewsItem } from "@/libs/strapi";
+import type { HeroBanner, NewsItem, PopupBanner } from "@/libs/strapi";
 
 const HomePage = ({
   events,
   pressReleases,
   heroBanners,
+  popup,
 }: {
   events: NewsItem[];
   pressReleases: NewsItem[];
   heroBanners: HeroBanner[];
+  popup: PopupBanner | null;
 }) => {
   return (
     <>
+      <HomePopup popup={popup} />
       <Container
         maxWidth="container.xl"
         paddingY={{ base: 18, lg: 12 }}

@@ -113,3 +113,30 @@ export async function getHeroBanners(): Promise<HeroBanner[]> {
       : null,
   }));
 }
+
+export type PopupBanner = {
+  alt: string;
+  image: NewsImage;
+};
+
+/**
+ * Home landing popup (Strapi single type). Returns null when no popup entry
+ * exists, no image is set, or Strapi is unreachable — i.e. "no popup".
+ */
+export async function getPopup(): Promise<PopupBanner | null> {
+  const res = await fetch(`${STRAPI_URL}/api/popup?populate=image`, {
+    next: { revalidate: 60 },
+  }).catch(() => null);
+  if (!res || !res.ok) return null;
+  const json = await res.json();
+  const data = json.data as StrapiHeroBanner | null;
+  if (!data?.image) return null;
+  return {
+    alt: data.alt ?? "",
+    image: {
+      url: toAbsolute(data.image.url),
+      width: data.image.width,
+      height: data.image.height,
+    },
+  };
+}
