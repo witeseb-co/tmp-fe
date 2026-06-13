@@ -4,8 +4,13 @@
  * fetched server-side from the App Router page wrappers.
  */
 
+// Fetches run server-side, so prefer a runtime-only var (STRAPI_URL) that is
+// NOT inlined at build time — lets the backend URL be set after the FE build,
+// avoiding a build-order dependency between the two App Platform apps.
 export const STRAPI_URL =
-  process.env.NEXT_PUBLIC_STRAPI_URL || "http://localhost:1337";
+  process.env.STRAPI_URL ||
+  process.env.NEXT_PUBLIC_STRAPI_URL ||
+  "http://localhost:1337";
 
 export type NewsCategory = "event" | "press-release";
 
@@ -56,8 +61,10 @@ const buildUrl = (params: Record<string, string>) => {
 export async function getArticles(category: NewsCategory): Promise<NewsItem[]> {
   const res = await fetch(buildUrl({ "filters[category][$eq]": category }), {
     next: { revalidate: 60 },
-  });
-  if (!res.ok) throw new Error(`Strapi getArticles failed: ${res.status}`);
+  }).catch(() => null);
+  // Degrade gracefully: if Strapi is unreachable (e.g. during a deploy before
+  // the backend is up), render an empty list rather than crashing the page.
+  if (!res || !res.ok) return [];
   const json = await res.json();
   return (json.data as StrapiArticle[]).map(mapArticle);
 }
@@ -74,8 +81,8 @@ export async function getArticle(
       "pagination[pageSize]": "1",
     }),
     { next: { revalidate: 60 } }
-  );
-  if (!res.ok) throw new Error(`Strapi getArticle failed: ${res.status}`);
+  ).catch(() => null);
+  if (!res || !res.ok) return null;
   const json = await res.json();
   const first = (json.data as StrapiArticle[])[0];
   return first ? mapArticle(first) : null;

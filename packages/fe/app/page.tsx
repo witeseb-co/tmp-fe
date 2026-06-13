@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "โรงเรียนท่ามะกาปุญสิริวิทยา",
 };
 
+// Render at request time so the production build never depends on the Strapi
+// backend being reachable during the FE build step.
+export const dynamic = "force-dynamic";
+
 const Page = async () => {
   const [events, pressReleases] = await Promise.all([
     getArticles("event"),
