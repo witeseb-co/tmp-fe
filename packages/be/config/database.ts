@@ -4,6 +4,19 @@ import type { Core } from '@strapi/strapi';
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database => {
   const client = env('DATABASE_CLIENT', 'sqlite');
 
+  // Managed Postgres (e.g. DigitalOcean) appends `?sslmode=require`, which newer
+  // pg versions treat as `verify-full` and reject the provider's self-signed
+  // cert chain — overriding our explicit ssl options. Strip it so the `ssl`
+  // config below (rejectUnauthorized) actually takes effect.
+  const rawDatabaseUrl = env('DATABASE_URL');
+  const databaseUrl = rawDatabaseUrl
+    ? rawDatabaseUrl
+        .replace(/([?&])sslmode=[^&]*/gi, '$1')
+        .replace(/[?&]+$/g, '')
+        .replace(/\?&/, '?')
+        .replace(/&&+/g, '&')
+    : undefined;
+
   const connections = {
     mysql: {
       connection: {
@@ -25,7 +38,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
     },
     postgres: {
       connection: {
-        connectionString: env('DATABASE_URL'),
+        connectionString: databaseUrl,
         host: env('DATABASE_HOST', 'localhost'),
         port: env.int('DATABASE_PORT', 5432),
         database: env('DATABASE_NAME', 'strapi'),
