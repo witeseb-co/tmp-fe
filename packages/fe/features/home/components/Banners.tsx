@@ -7,18 +7,13 @@ import {
 } from "@chakra-ui/react";
 import { Slider } from "@/components";
 import Image from "next/image";
-import Banner1 from "@/public/images/home/banner-1.jpg";
-import Banner2 from "@/public/images/home/banner-2.jpg";
-import Banner3 from "@/public/images/home/banner-3.jpg";
-import Banner4 from "@/public/images/home/banner-4.jpg";
-import Banner5 from "@/public/images/home/banner-5.jpg";
-import Banner6 from "@/public/images/home/banner-6.jpg";
+import type { HeroBanner } from "@/libs/strapi";
 import Director from "@/public/images/personnel-info/subject-group/director/1.jpg";
 import SecondWelcome1 from "@/public/images/home/second-banner/welcome-1.jpg";
 import SecondWelcome2 from "@/public/images/home/second-banner/welcome-2.jpg";
 import SecondWelcome3 from "@/public/images/home/second-banner/welcome-3.jpg";
 
-export const FirstBanner = () => {
+export const FirstBanner = ({ banners }: { banners: HeroBanner[] }) => {
   const settings = {
     dots: true,
     infinite: true,
@@ -44,97 +39,27 @@ export const FirstBanner = () => {
           arrowType="outline"
           paginationPosition="inner"
         >
-          <AspectRatio
-            ratio={600 / 400}
-            height={450}
-            borderRadius="md"
-            overflow="hidden"
-          >
-            <Image
-              src={Banner1}
-              alt="hero banner 1"
-              fill
-              style={{ objectFit: "cover" }}
-              sizes="800px"
-              priority
-              quality={99}
-            />
-          </AspectRatio>
-          <AspectRatio
-            ratio={600 / 400}
-            height={450}
-            borderRadius="md"
-            overflow="hidden"
-          >
-            <Image
-              fill
-              style={{ objectFit: "cover" }}
-              src={Banner2}
-              alt="hero banner 2"
-              sizes="800px"
-              quality={99}
-            />
-          </AspectRatio>
-          <AspectRatio
-            ratio={600 / 400}
-            height={450}
-            borderRadius="md"
-            overflow="hidden"
-          >
-            <Image
-              fill
-              style={{ objectFit: "cover" }}
-              src={Banner3}
-              alt="hero banner 3"
-              sizes="800px"
-              quality={99}
-            />
-          </AspectRatio>
-          <AspectRatio
-            ratio={600 / 400}
-            height={450}
-            borderRadius="md"
-            overflow="hidden"
-          >
-            <Image
-              fill
-              style={{ objectFit: "cover" }}
-              src={Banner4}
-              alt="hero banner 4"
-              sizes="800px"
-              quality={99}
-            />
-          </AspectRatio>
-          <AspectRatio
-            ratio={600 / 400}
-            height={450}
-            borderRadius="md"
-            overflow="hidden"
-          >
-            <Image
-              fill
-              style={{ objectFit: "cover" }}
-              src={Banner5}
-              alt="hero banner 5"
-              sizes="800px"
-              quality={99}
-            />
-          </AspectRatio>
-          <AspectRatio
-            ratio={600 / 400}
-            height={450}
-            borderRadius="md"
-            overflow="hidden"
-          >
-            <Image
-              fill
-              style={{ objectFit: "cover" }}
-              src={Banner6}
-              alt="hero banner 6"
-              sizes="800px"
-              quality={99}
-            />
-          </AspectRatio>
+          {banners.map((banner, i) => (
+            <AspectRatio
+              key={i}
+              ratio={600 / 400}
+              height={450}
+              borderRadius="md"
+              overflow="hidden"
+            >
+              {banner.image && (
+                <Image
+                  src={banner.image.url}
+                  alt={banner.alt || `hero banner ${i + 1}`}
+                  fill
+                  style={{ objectFit: "cover" }}
+                  sizes="800px"
+                  priority={i === 0}
+                  quality={99}
+                />
+              )}
+            </AspectRatio>
+          ))}
         </Slider>
       </Box>
 

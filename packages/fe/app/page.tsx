@@ -1,5 +1,5 @@
 import HomePage from "@/features/home/pages";
-import { getArticles } from "@/libs/strapi";
+import { getArticles, getHeroBanners } from "@/libs/strapi";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,11 +11,18 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const Page = async () => {
-  const [events, pressReleases] = await Promise.all([
+  const [events, pressReleases, heroBanners] = await Promise.all([
     getArticles("event"),
     getArticles("press-release"),
+    getHeroBanners(),
   ]);
-  return <HomePage events={events} pressReleases={pressReleases} />;
+  return (
+    <HomePage
+      events={events}
+      pressReleases={pressReleases}
+      heroBanners={heroBanners}
+    />
+  );
 };
 
 export default Page;

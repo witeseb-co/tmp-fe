@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { seedNews } from './seed/seed-news';
+import { seedHeroBanners } from './seed/seed-hero-banners';
 
 /**
  * Grant the public role read access (find + findOne) to a list of action UIDs.
@@ -41,13 +42,16 @@ export default {
    * your application gets started.
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
-    // Public read access for news articles consumed by the Next.js frontend.
+    // Public read access for content consumed by the Next.js frontend.
     await grantPublicPermissions(strapi, [
       'api::article.article.find',
       'api::article.article.findOne',
+      'api::hero-banner.hero-banner.find',
+      'api::hero-banner.hero-banner.findOne',
     ]);
 
-    // Idempotent: seeds the legacy news content on first run only.
+    // Idempotent: seed the legacy content on first run only.
     await seedNews(strapi);
+    await seedHeroBanners(strapi);
   },
 };
