@@ -67,7 +67,12 @@ export const PressReleaseNews = ({ items }: { items: NewsItem[] }) => {
         </Button>
       </Grid>
 
-      <Slider settings={settings} slideGap={"8px"} marginTop={8}>
+      <Slider
+        settings={settings}
+        slideGap={"8px"}
+        marginTop={8}
+        placeholderColumns={{ base: 1, md: 2, lg: 4 }}
+      >
         {items?.map((news) => {
           return (
             <Link
@@ -147,7 +152,12 @@ export const EventNews = ({ items }: { items: NewsItem[] }) => {
           </Button>
         </Grid>
 
-        <Slider settings={settings} slideGap={"8px"} marginTop={8}>
+        <Slider
+          settings={settings}
+          slideGap={"8px"}
+          marginTop={8}
+          placeholderColumns={{ base: 1, md: 2, lg: 4 }}
+        >
           {items?.map((news) => {
             return (
               <Link
