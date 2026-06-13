@@ -87,3 +87,29 @@ export async function getArticle(
   const first = (json.data as StrapiArticle[])[0];
   return first ? mapArticle(first) : null;
 }
+
+export type HeroBanner = {
+  alt: string;
+  image: NewsImage | null;
+};
+
+type StrapiHeroBanner = {
+  alt: string | null;
+  image: { url: string; width: number; height: number } | null;
+};
+
+/** Home hero slider images, ordered. Empty array if Strapi is unreachable. */
+export async function getHeroBanners(): Promise<HeroBanner[]> {
+  const res = await fetch(
+    `${STRAPI_URL}/api/hero-banners?populate=image&sort=order:asc&pagination[pageSize]=100`,
+    { next: { revalidate: 60 } }
+  ).catch(() => null);
+  if (!res || !res.ok) return [];
+  const json = await res.json();
+  return (json.data as StrapiHeroBanner[]).map((b) => ({
+    alt: b.alt ?? "",
+    image: b.image
+      ? { url: toAbsolute(b.image.url), width: b.image.width, height: b.image.height }
+      : null,
+  }));
+}

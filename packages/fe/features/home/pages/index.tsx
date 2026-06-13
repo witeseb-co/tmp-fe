@@ -10,14 +10,16 @@ import {
   EventNews,
   Schema,
 } from "@/features/home/components";
-import type { NewsItem } from "@/libs/strapi";
+import type { HeroBanner, NewsItem } from "@/libs/strapi";
 
 const HomePage = ({
   events,
   pressReleases,
+  heroBanners,
 }: {
   events: NewsItem[];
   pressReleases: NewsItem[];
+  heroBanners: HeroBanner[];
 }) => {
   return (
     <>
@@ -26,7 +28,7 @@ const HomePage = ({
         paddingY={{ base: 18, lg: 12 }}
         paddingX={{ base: 4, md: 6 }}
       >
-        <FirstBanner />
+        <FirstBanner banners={heroBanners} />
         <SecondBanner />
       </Container>
 
