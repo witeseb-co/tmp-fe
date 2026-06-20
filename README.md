@@ -234,7 +234,11 @@ yarn dev:be
 ```
 
 รอจน Strapi ขึ้น แล้วเปิด `http://localhost:1337/admin` ในเบราว์เซอร์ เพื่อ **สร้างบัญชีผู้ดูแล (admin) คนแรก**
-(ครั้งแรกใครก็ตามที่เปิดหน้านี้จะสามารถสร้าง admin ได้ ควรรีบตั้งทันที)
+(ครั้งแรกใครก็ตามที่เปิดหน้านี้จะสามารถสร้าง admin ได้ ควรรีบตั้งทันที) เมื่อมีบัญชีแล้ว ครั้งต่อไปจะเป็นหน้าล็อกอินตามภาพ:
+
+![หน้าล็อกอิน Strapi admin](docs/images/strapi-login.png)
+
+> หากลืมรหัสผ่าน admin ของเครื่อง local สามารถรีเซ็ตผ่าน CLI ได้ (ดูหัวข้อ [13. Troubleshooting](#13-troubleshooting-แก้ปัญหาที่พบบ่อย))
 
 **เทอร์มินัลที่ 2 — Frontend:**
 
@@ -252,10 +256,19 @@ yarn dev:fe
 
 ## 9. ขั้นตอนที่ 5 — การจัดการเนื้อหาผ่าน Strapi Admin
 
-ล็อกอินที่ `http://localhost:1337/admin` แล้วจัดการเนื้อหาผ่านเมนู **Content Manager**
+ล็อกอินที่ `http://localhost:1337/admin` แล้วจัดการเนื้อหาผ่านเมนู **Content Manager** (ไอคอนปากกาในแถบซ้าย)
+เนื้อหาแบ่งเป็น **Collection Types** (มีได้หลายรายการ เช่น ข่าว, รูปสไลด์) และ **Single Types** (มีรายการเดียว เช่น ป๊อปอัป)
 ระบบมี content type ดังนี้:
 
 ### `article` — ข่าวสาร (collection type)
+
+หน้ารวมรายการข่าว — กดที่แถวเพื่อแก้ไข หรือกด **Create new entry** (มุมขวาบน) เพื่อเพิ่มข่าวใหม่:
+
+![หน้ารวมรายการข่าว (Article list)](docs/images/strapi-article-list.png)
+
+ฟอร์มเพิ่ม/แก้ไขข่าว — กรอกข้อมูลแต่ละฟิลด์แล้วกด **Save** (ปุ่มขวาบน):
+
+![ฟอร์มแก้ไขข่าว (Article edit)](docs/images/strapi-article-edit.png)
 
 | ฟิลด์ | ชนิด | หมายเหตุ |
 | --- | --- | --- |
@@ -266,7 +279,13 @@ yarn dev:fe
 | `image` | media | รูปประกอบข่าว |
 | `order` | integer | ลำดับการแสดง (ค่าเริ่มต้น 0) |
 
+> **แสดงผลที่ไหน:** ข่าวจะไปแสดงในหน้าข่าวของเว็บไซต์ โดยแยกตาม `category` — `event` = หน้าข่าวกิจกรรม, `press-release` = หน้าข่าวประชาสัมพันธ์ และ `slug` ถูกใช้เป็น URL ของข่าวนั้น (ต้องไม่ซ้ำกัน)
+
 ### `hero-banner` — รูปสไลด์หน้าแรก (collection type)
+
+หน้าจัดการรูปสไลด์ (carousel) ด้านบนสุดของหน้าแรก — เพิ่มได้หลายรูปและเรียงด้วยฟิลด์ `order`:
+
+![หน้ารวมรูปสไลด์ (Hero banner list)](docs/images/strapi-hero-banner-list.png)
 
 | ฟิลด์ | ชนิด | หมายเหตุ |
 | --- | --- | --- |
@@ -274,16 +293,32 @@ yarn dev:fe
 | `alt` | string | ข้อความ alt (เพื่อ accessibility) |
 | `order` | integer | ลำดับการแสดงในสไลด์ |
 
+> **แสดงผลที่ไหน:** รูปทั้งหมดจะถูกนำมาเรียงเป็นสไลด์โชว์อัตโนมัติบนหัวหน้าแรกของเว็บไซต์ ตามค่า `order` จากน้อยไปมาก
+
 ### `popup` — ป๊อปอัปหน้าแรก (single type)
+
+เป็น **single type** (มีรายการเดียว ไม่มีหน้า list) ตั้งรูปเพื่อเปิดป๊อปอัป หรือลบรูปเพื่อปิด แล้วกด **Save**:
+
+![หน้าตั้งค่าป๊อปอัป (Popup single type)](docs/images/strapi-popup.png)
 
 | ฟิลด์ | ชนิด | หมายเหตุ |
 | --- | --- | --- |
 | `image` | media | ถ้าใส่รูป → ป๊อปอัปจะแสดงตอนเข้าหน้าแรก; **ถ้าเว้นว่าง → ไม่แสดงป๊อปอัป** |
 | `alt` | string | ข้อความ alt |
 
-**การใช้งานทั่วไป:**
+> **แสดงผลที่ไหน:** ถ้ามีรูป ป๊อปอัปจะเด้งขึ้นทุกครั้งที่ผู้ใช้เข้าหน้าแรก (ปิดได้ด้วยปุ่ม X / คลิกพื้นหลัง / กด Esc) — ไม่มีตัวเลือก "ไม่แสดงอีก"
+
+### Media Library — คลังไฟล์รูป
+
+รูปทั้งหมดที่อัปโหลด (ทั้งที่ใส่ในข่าว/สไลด์/ป๊อปอัป และที่ระบบ seed มาให้) รวมอยู่ที่เมนู **Media Library** สามารถอัปโหลด/ลบ/ค้นหาไฟล์ได้จากที่นี่:
+
+![คลังไฟล์รูป (Media Library)](docs/images/strapi-media-library.png)
+
+> ไฟล์เหล่านี้ถูกเก็บที่ใด ขึ้นกับโหมดที่ตั้งไว้ — โหมด built-in เก็บที่ `packages/be/public/uploads`, โหมด external เก็บบน object storage (ดูหัวข้อ 10.2)
+
+**สรุปการใช้งานทั่วไป:**
 - เพิ่มข่าว → Content Manager → `Article` → Create new entry → กรอกข้อมูล + อัปโหลดรูป → Save
-- เปลี่ยนรูปสไลด์หน้าแรก → `Hero banner` → เพิ่ม/แก้ entry แล้วตั้งค่า `order`
+- เปลี่ยนรูปสไลด์หน้าแรก → `Hero Banner` → เพิ่ม/แก้ entry แล้วตั้งค่า `order`
 - ตั้ง/ปิดป๊อปอัป → `Popup` (single type) → ใส่รูปเพื่อเปิด หรือลบรูปเพื่อปิด
 
 ---
@@ -431,6 +466,7 @@ STRAPI_URL=https://<โดเมน-backend> NODE_ENV=production yarn workspace 
 | เปิด frontend ได้แต่ **ไม่มีเนื้อหา** (ข่าว/สไลด์ว่าง) | backend ไม่ได้รัน หรือ `NEXT_PUBLIC_STRAPI_URL`/`STRAPI_URL` ตั้งผิด — frontend ออกแบบให้ degrade เงียบ ๆ (คืนค่าว่าง) เมื่อต่อ Strapi ไม่ได้ ตรวจว่า `yarn dev:be` รันอยู่และ URL ถูกต้อง |
 | **รูปไม่แสดง** (รูปเสีย/ขึ้น error) | host ของรูปไม่อยู่ใน `images.remotePatterns` ของ `packages/fe/next.config.mjs` — เพิ่ม host เข้าไป (ดูหัวข้อ 10.2) |
 | **ล็อกอิน admin ไม่ได้บน production** | ฐานข้อมูล production แยกจาก local จึงยังไม่มีบัญชี — เปิด `/admin` เพื่อ register admin คนแรก |
+| **ลืมรหัสผ่าน admin / จำบัญชีไม่ได้** | รีเซ็ตผ่าน CLI: `yarn workspace be strapi admin:reset-user-password --email="<email>" --password="<รหัสใหม่>"` (รหัสต้องมีตัวพิมพ์ใหญ่/เล็ก/ตัวเลข อย่างน้อย 8 ตัว) หากจำ email ไม่ได้และใช้ SQLite ดูได้ที่ `sqlite3 packages/be/.tmp/data.db "SELECT email FROM admin_users;"` |
 | **PostgreSQL ปฏิเสธการเชื่อมต่อ (cert error)** | ตั้ง `DATABASE_SSL_REJECT_UNAUTHORIZED=false` (และให้ระบบตัด `?sslmode=` ออกตามค่า default) |
 | **ปุ่ม/จุดของสไลด์หาย, chunk 404, hydration พัง** | เคยรัน `yarn build:fe` ทับขณะ `yarn dev:fe` รันอยู่ — หยุด dev server, ลบโฟลเดอร์ `.next` แล้วรัน dev ใหม่ |
 | `next build` ล้มเรื่อง type / หา `@types/*` ไม่เจอ | ตั้ง `NODE_ENV=production` ตอน build — ให้ตั้งเฉพาะตอน run เท่านั้น (ดูหัวข้อ 11.2) |
